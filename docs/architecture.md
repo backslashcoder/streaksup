@@ -30,17 +30,24 @@ change the original brief or fill a gap in it. They are collected in §11.
 | Java/JDK | not on PATH | Android Studio's bundled JBR is enough |
 | iOS | n/a | Windows host: iOS builds need macOS or CI later |
 
-**⚑ DECISION D1: SDK constraint.** The newest `flutter_bloc` (9.1.3+),
-`bloc_test` (10.0.2) and `very_good_analysis` (11.1.0) need Dart ^3.14. The
-installed SDK is 3.13.5. Two options:
+**✔ DECISION D1: stay on the installed SDK and pin.** The newest
+`flutter_bloc` (9.1.3+), `bloc` (9.2.3), `bloc_test` (10.0.2) and
+`very_good_analysis` (11.1.0) need Dart ^3.14, but the installed SDK is
+3.13.5. **Approved:** keep Flutter 3.47.6 / Dart 3.13.5 and pin:
 
-- **(A) Recommended:** run `flutter upgrade` before Phase 1 and target the
-  latest stable.
-- (B) Stay on 3.13.5 and use `flutter_bloc 9.1.2`, `bloc_test 10.0.1` and
-  `very_good_analysis 11.0.0`.
+| Package | Pinned to | Constraint |
+|---|---|---|
+| `bloc` | 9.2.2 | `>=9.2.2 <9.2.3` |
+| `flutter_bloc` | 9.1.2 | `>=9.1.2 <9.1.3` |
+| `bloc_test` | 10.0.1 | `>=10.0.1 <10.0.2` |
+| `very_good_analysis` | 11.0.0 | `>=11.0.0 <11.1.0` |
 
-The SDK constraint is set once in the root `pubspec.yaml`, so either choice
-is a one-line change.
+Root `environment: sdk: ^3.13.0`. Every other planned package (`go_router`
+18.x, `supabase_flutter` 2.x, `fl_chart` 1.x, `flutter_animate` 4.x,
+`flutter_local_notifications` 23.x, `animations` 3.x, `phosphor_flutter`
+2.x, `google_sign_in` 7.x, `timezone`, `flutter_timezone`) supports Dart
+3.13 at its latest version, so they use ordinary caret ranges. When the
+team upgrades the SDK, remove the upper bounds in one change.
 
 ## 3. Layering inside a feature
 
@@ -273,7 +280,7 @@ file name.
 name: streaksup_workspace
 publish_to: none
 environment:
-  sdk: ^3.13.0        # or ^3.14.0 per D1
+  sdk: ^3.13.0        # D1: pinned to the installed SDK
 workspace:
   - apps/streaksup_app
   - packages/core/app_core
@@ -305,7 +312,7 @@ turned back on for the barrel APIs in Phase 8.
 
 | ID | Decision | Alternatives considered |
 |---|---|---|
-| D1 | Upgrade Flutter before Phase 1 (recommended) or pin older bloc and lint versions | Stay on old SDK forever |
+| D1 | ✔ Stay on Dart 3.13.5; pin `bloc` 9.2.2, `flutter_bloc` 9.1.2, `bloc_test` 10.0.1, `very_good_analysis` 11.0.0 | Upgrade Flutter |
 | D2 | Hand-written `Result`/`Failure` | Exceptions everywhere; `fpdart` |
 | D3 | **`app_database` is reserved, not created in Phase 1.** The MVP has no local database, and an empty package would be an unnecessary abstraction. It is built in the offline phase (local store + outbox). Until then, theme and onboarding flags use `shared_preferences` inside the owning feature's data layer | Create now with Drift or Isar (premature) |
 | D4 | Pub workspaces + Melos 8 config in root `pubspec.yaml` | `melos.yaml` (unsupported in Melos ≥ 7) |
@@ -318,7 +325,9 @@ turned back on for the barrel APIs in Phase 8.
 | D11 | Google sign-in uses **native** `google_sign_in` + `signInWithIdToken` on Android and iOS, which gives a better UX than a browser redirect | `signInWithOAuth` (browser round-trip) |
 | D12 | Fonts are **bundled** assets (Plus Jakarta Sans + Inter, OFL), not `google_fonts` | Runtime font fetching (network dependency, layout flash) |
 | D13 | Feature data sources depend on `supabase_client`, which re-exports `SupabaseClient`, so the Supabase version is pinned in one place | Each feature depends on `supabase_flutter` directly |
-| D14 | Phosphor icons (see `design_system.md` §5), **needs approval** | Material Symbols |
+| D14 | ✔ Phosphor icons (see `design_system.md` §5) | Material Symbols |
+| D16 | ✔ **Localization from Phase 1.** English only at launch, but no hard-coded user-facing strings. Each package with UI owns its ARB files and its generated localizations class (`HabitsLocalizations`, …), built with Flutter's official `gen-l10n`. Generated files are committed, and CI checks they are up to date. The app registers every delegate and declares `supportedLocales`. Adding a language means adding `*_<locale>.arb` files, with no code changes. This is the one code generation step we accept, because it is official tooling and gives type-safe strings | One app-level ARB (breaks package boundaries); plain string constants (makes adding a language later a rewrite) |
+| D17 | ✔ **Edit window = 7 days.** Completions can be added or undone only for today and the 6 days before it. Older days are read-only. A habit's start date must be within the same window or in the future | Any date since the habit started |
 | D15 | Layout changes from the brief: a Cubit and its state share `presentation/cubit/` (no `state/` folder); the app gets a `shell/` folder for splash, onboarding and the tab scaffold; `analytics` has no `data/` until it needs one; `supabase/seed.sql` is a **file**, not a folder; there is no `melos.yaml` (D4) | Follow the brief's tree literally |
 
 ## 12. Testing architecture (summary)

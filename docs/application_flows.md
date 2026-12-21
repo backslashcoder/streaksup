@@ -54,7 +54,7 @@ redirect allow-list).
 ```
 TodayPage
  ├─ Header: greeting · date · DayProgress ring (n of m done, animated)
- ├─ DayStrip: this week; tap a day to view or edit it (future days disabled)
+ ├─ DayStrip: today and the 6 days before it (the edit window), tap to switch day
  ├─ List: habits scheduled on the selected day, pending first, then done
  │    HabitTile: icon/colour · name · streak chip · CompletionCheck
  └─ Empty states: no habits yet → CTA "Create your first habit";
@@ -106,7 +106,9 @@ Past streaks stay as they were."
 - Month calendar: scheduled days outlined, completed days filled in the habit
   colour, missed days dimmed, extra completions shown as a small dot,
   future days disabled. Swipe between months.
-- Tapping a past scheduled day toggles it (historical edit). Stats recompute
+- Days in the 7-day edit window can be toggled (historical edit). Older days
+  are read-only, and tapping one shows a tooltip: "You can edit the last 7
+  days". Stats recompute
   with animated counters.
 
 ## 7. Insights (analytics)

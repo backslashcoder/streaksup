@@ -153,13 +153,14 @@ inputs) · `lg 16` (cards, tiles) · `xl 24` (bottom sheets, hero cards) ·
 
 ## 5. Iconography
 
-**⚑ DECISION D14 (needs approval):** Use **Phosphor Icons**
+**✔ DECISION D14 (approved):** Use **Phosphor Icons**
 (`phosphor_flutter`, MIT) in *Regular* for UI and *Fill* for selected
 states. It has a consistent, friendly stroke style that looks more premium
 than stock Material Icons and covers a wide range of habit concepts
 (barbell, book, drop, moon, leaf…). `HabitIcons` maps about 48 curated
-`icon_key` values to glyphs. The alternative is the built-in Material
-Symbols, which adds no dependency but looks more generic.
+`icon_key` values to glyphs. Only `design_system` depends on
+`phosphor_flutter`. Features use `HabitIcons` and `AppIcons`, never the
+package directly.
 
 ## 6. Motion system
 

@@ -115,8 +115,14 @@ A habit has one or more schedule periods. The schedule in effect on date
   - `completed_on > (now() at time zone 'utc')::date + 1`. The +1 day of
     slack is for users in UTC+ zones. The exact "not in the future" rule is
     enforced in the domain using the device's local date.
+  - `completed_on < (now() at time zone 'utc')::date - 7`. This is the
+    server-side guard for the 7-day edit window (D17), with one day of slack
+    for time zones. The exact window is enforced in the domain.
   - completions for an archived habit
-- Undo is a `DELETE` of the row. Completions have no soft-delete.
+- Undo is a `DELETE` of the row. Completions have no soft-delete. A
+  `before delete` trigger applies the same `- 7` day guard, so old history
+  cannot be removed one completion at a time. Deleting the whole habit still
+  cascades.
 
 ### 3.5 `challenges`
 

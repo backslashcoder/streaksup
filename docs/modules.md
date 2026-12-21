@@ -16,6 +16,7 @@ Standard feature layout (from the brief; changes are noted per package):
       presentation/{pages,widgets,cubit}/
       <feature>_module.dart
   test/{domain,data,presentation}/
+  l10n.yaml + lib/l10n/<feature>_en.arb   # UI packages only (D16)
   pubspec.yaml                     # resolution: workspace
 ```
 

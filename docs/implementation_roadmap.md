@@ -8,12 +8,12 @@ phase starts.
 Docs: product vision, architecture, modules, database, domain models,
 application flows, design system, guidelines, roadmap. The repository
 skeleton exists.
-**Exit:** decisions D1–D15 and open questions O1–O7 have been reviewed by
+**Exit:** decisions D1–D17 and open questions O1–O7 have been reviewed by
 the product owner.
 
 ## Phase 1: Monorepo foundation
 
-1. Toolchain: resolve D1 (`flutter upgrade`), `dart pub global activate
+1. Toolchain: pin versions per D1 (Dart 3.13.5), `dart pub global activate
    melos`, install Supabase CLI, fix Android `cmdline-tools` and licences.
 2. Root `pubspec.yaml` (workspace + melos scripts), `analysis_options.yaml`,
    `.gitignore`, `env/example.json`.
@@ -22,6 +22,9 @@ the product owner.
    `LocalDate`, `Clock`, `Result`, `Failure`, all tested), `design_system`
    (skeleton + theme infrastructure), `supabase_client`, `notifications`
    (skeleton), and the seven feature packages (empty barrels).
+   Set up `gen-l10n` for the app and each UI package, with an English template
+   ARB (D16), plus a `melos run l10n` script and a `.gitattributes` file
+   (`* text=auto eol=lf`).
 5. App: `bootstrap.dart`, `AppComposition`, `GoRouter` with placeholder
    routes, light/dark theme switching.
 6. `tool/check_boundaries.dart` + melos scripts.
@@ -83,21 +86,21 @@ unlock overlay; challenges (templates, custom, progress, finish rule).
 ## Phase 8: Production readiness
 
 Performance profiling (60 fps target), security review (RLS audit, key
-handling), accessibility audit, localization setup, crash reporting
+handling), accessibility audit, crash reporting
 (provider is O6), app icon and native splash, release signing and flavors
-(dev/prod Supabase projects), store metadata, documentation refresh.
+(dev/prod Supabase projects), translation workflow for additional languages, store metadata, documentation refresh.
 Offline groundwork: `app_database` + outbox spike (D3).
 
 ---
 
-## Open questions for the product owner
+## Resolved product decisions (2026-12-21)
 
-| # | Question | Proposed default |
+| # | Question | Decision |
 |---|---|---|
-| O1 | Flutter upgrade (D1-A) or pin older packages (D1-B)? | **Upgrade** |
-| O2 | Email confirmation required at sign-up? | **On** in production, off locally |
+| O1 | Flutter upgrade or pin older packages? | **Pin** (D1): stay on Dart 3.13.5 |
+| O2 | Email confirmation at sign-up? | **On** in production, off locally |
 | O3 | Challenge success threshold? | **80%** of scheduled occurrences |
-| O4 | Icon set: Phosphor (D14) or Material Symbols? | **Phosphor** |
-| O5 | Languages at launch? | English only; l10n infrastructure in Phase 8 |
-| O6 | Crash reporting / analytics provider? | Decide in Phase 8 (Sentry is a candidate) |
-| O7 | Back-filling limit: can users edit any past date, or only the last N days? | Any date in `[startDate, today]` |
+| O4 | Icon set? | **Phosphor** (D14) |
+| O5 | Languages at launch? | **English only**, with localization infrastructure from Phase 1 (D16) |
+| O6 | Crash reporting / analytics provider? | *Open*: decide in Phase 8 (Sentry is a candidate) |
+| O7 | How far back can users edit? | **Last 7 days**: today + the 6 days before it (D17) |

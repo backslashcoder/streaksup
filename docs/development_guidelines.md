@@ -61,8 +61,22 @@ tests pass, and the docs match the code.
   state.
 - Every visual value comes from design tokens (`context.colors`,
   `AppSpacing.md`, `AppMotion.short`).
-- Strings stay in one place per feature (`<feature>_strings.dart`) for now.
-  **Localization (gen-l10n/ARB) is deferred to Phase 8** (open question O5).
+- **No hard-coded user-facing strings (D16).** Every label, message and
+  semantics description comes from the package's localizations:
+  `context.l10n` for app strings, or `HabitsLocalizations.of(context)` for a
+  feature's own strings.
+  - Layout per UI package: `l10n.yaml` + `lib/l10n/<package>_en.arb`
+    (the template), generated into `lib/src/l10n/`.
+  - ARB keys are `lowerCamelCase` and each has an `@key` description for
+    translators. Plurals and numbers use ICU syntax
+    (`{count, plural, =1{1 day} other{{count} days}}`).
+  - Dates and numbers are formatted with `intl` using the current locale.
+  - Domain code never produces UI text. Presentation maps a `Failure` or
+    enum to a localized string.
+  - `melos run l10n` regenerates every package, and CI fails if the
+    generated files are stale.
+  - Layouts must allow about 40% longer text, which is common in
+    translations.
 
 ## 6. Testing
 

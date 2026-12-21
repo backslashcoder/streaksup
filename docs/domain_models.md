@@ -69,8 +69,10 @@ bool isScheduledOn(LocalDate d) =>
 - **`archivedOn`** is the device-local date of `habits.archived_at`
   (a timestamptz), converted in the data layer. The domain never sees the
   timestamp.
-- `startDate` may be in the past (back-filling an existing routine) or the
-  future (planned habit, not shown on Today until it starts).
+- `startDate` may be at most 6 days in the past (inside the edit window,
+  D17) or in the future (a planned habit, not shown on Today until it
+  starts). A start date further back would only create missed days that the
+  user could never fill in.
 
 ### Use cases
 
@@ -122,9 +124,17 @@ Let **done(d)** be true if a completion exists for `(h, d)`.
 6. **Future dates.** `CompleteHabit` rejects `date > clock.today()` and
    `date < startDate` with `ValidationFailure`. Completing an archived habit
    is rejected.
-7. **Historical edits.** Any date in `[startDate, today]` can be completed or
-   undone. Stats are recomputed from source records, so edits are always
-   consistent.
+7. **Edit window (D17).** Completions can be added or undone only for dates
+   in `[max(startDate, today − 6), today]`, which is today plus the 6 days
+   before it. Anything older is read-only, and both `CompleteHabit` and
+   `UndoCompletion` reject it with `ValidationFailure`. The rule lives in one
+   place, `EditWindow.contains(date, today)`, so changing N later is a
+   one-line change. Stats are recomputed from source records, so edits are
+   always consistent.
+
+   The engine itself (rules 1–5) has **no** window: it computes over whatever
+   completions exist. The window limits only *writes*, so tests can build
+   any history.
 
 ### Worked examples (each becomes a unit test)
 
@@ -225,10 +235,11 @@ final class AchievementEngine {
 | `Challenge` | template (`ownerId == null`) or custom; `durationDays` 3–90 |
 | `ChallengeParticipation` | `startDate`, `endDate = start + duration − 1`, `habitIds` (≥ 1), `status` |
 | `ChallengeProgress` | over `[start, min(end, today)]`: done ÷ scheduled occurrences of the linked habits (pending today excluded); `daysRemaining` |
-| Finish rule | after `end_date`: **completed** if rate ≥ the success threshold, otherwise **failed**. `abandoned` is set by the user |
+| Finish rule | after `end_date`: **completed** if rate ≥ 80%, otherwise **failed**. `abandoned` is set by the user. The 7-day edit window (D17) also means a result is final 7 days after `end_date` at the latest |
 
-Proposed success threshold: **80%**, in line with "consistency over
-perfection". This is open question O3 in `implementation_roadmap.md`.
+✔ Success threshold: **80%** (approved), in line with "consistency over
+perfection". It is a single domain constant,
+`ChallengeRules.successThreshold`.
 
 ## 7. Auth and profile
 
