@@ -15,7 +15,6 @@ class PlaceholderPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.symmetric(
@@ -23,11 +22,14 @@ class PlaceholderPage extends StatelessWidget {
           vertical: AppSpacing.xl,
         ),
         children: [
-          Text(title, style: text.headlineMedium),
+          Semantics(
+            header: true,
+            child: Text(title, style: AppTypography.headlineLarge),
+          ),
           const SizedBox(height: AppSpacing.xs),
           Text(
             context.l10n.placeholderBody(phase),
-            style: text.bodyLarge?.copyWith(
+            style: AppTypography.bodyLarge.copyWith(
               color: context.colors.textSecondary,
             ),
           ),

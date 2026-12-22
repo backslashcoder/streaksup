@@ -5,9 +5,9 @@
 A habit tracker built with Flutter and Supabase. It has schedule-aware
 streaks, meaningful progress visuals and light gamification.
 
-**Status:** Phase 1 (monorepo foundation) is complete. The app starts, with
-placeholder screens and a working theme choice. Phase 2 builds the design
-system.
+**Status:** Phase 2 (design system and app shell) is complete. The app has its
+components, both themes, splash, onboarding and navigation; the four tabs are
+still placeholders. Phase 3 adds accounts.
 
 ## Repository layout
 

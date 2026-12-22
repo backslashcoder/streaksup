@@ -1,15 +1,7 @@
-import 'dart:math';
-
 import 'package:design_system/design_system.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The WCAG 2.1 contrast ratio between two opaque colours.
-double contrast(Color a, Color b) {
-  final la = a.computeLuminance();
-  final lb = b.computeLuminance();
-  return (max(la, lb) + 0.05) / (min(la, lb) + 0.05);
-}
+import 'support/contrast.dart';
 
 void main() {
   for (final (name, c) in [
@@ -30,6 +22,12 @@ void main() {
         'onPrimaryContainer': (c.onPrimaryContainer, c.primaryContainer),
         'onSecondary on secondary': (c.onSecondary, c.secondary),
         'onAccent on accent': (c.onAccent, c.accent),
+        'onAccent on bronze': (c.onAccent, c.bronze),
+        'onAccent on silver': (c.onAccent, c.silver),
+        'onAccent on the milestone gradient': (
+          c.onAccent,
+          c.milestoneGradient.colors.first,
+        ),
         'success on surface': (c.success, c.surface),
         'warning on surface': (c.warning, c.surface),
         'error on surface': (c.error, c.surface),

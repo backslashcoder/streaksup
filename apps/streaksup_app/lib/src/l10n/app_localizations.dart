@@ -117,6 +117,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close the app and open it again. If this keeps happening, reinstall the app.'**
   String get startupErrorBody;
+
+  /// Button that leaves the onboarding early
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// Button that opens the next onboarding page
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// Button on the last onboarding page
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStarted;
+
+  /// Read by screen readers for the dots below the onboarding pages
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {count}'**
+  String onboardingProgress(int page, int count);
+
+  /// Title of the first onboarding page. The slogan of the app
+  ///
+  /// In en, this message translates to:
+  /// **'Small habits. Bigger days.'**
+  String get onboardingTitle1;
+
+  /// Text of the first onboarding page
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the few things that matter to you and check them off in seconds.'**
+  String get onboardingBody1;
+
+  /// Title of the second onboarding page
+  ///
+  /// In en, this message translates to:
+  /// **'Streaks that respect your schedule.'**
+  String get onboardingTitle2;
+
+  /// Text of the second onboarding page
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the days that suit you. Days off never break your streak.'**
+  String get onboardingBody2;
+
+  /// Title of the third onboarding page
+  ///
+  /// In en, this message translates to:
+  /// **'Watch consistency add up.'**
+  String get onboardingTitle3;
+
+  /// Text of the third onboarding page
+  ///
+  /// In en, this message translates to:
+  /// **'See your calendar fill up, one day at a time.'**
+  String get onboardingBody3;
 }
 
 class _AppLocalizationsDelegate

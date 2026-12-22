@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 /// Semantic colour tokens. See `docs/design_system.md` §2.
 ///
-/// This is the only file that contains colour literals. The light and dark
-/// sets are designed separately; neither is derived from the other.
+/// Colour literals live only here and in `habit_color.dart`. The light and
+/// dark sets are designed separately; neither is derived from the other.
 @immutable
 final class AppColors extends ThemeExtension<AppColors> {
   const new({
@@ -32,6 +32,10 @@ final class AppColors extends ThemeExtension<AppColors> {
     required this.divider,
     required this.progressTrack,
     required this.progressFill,
+    required this.bronze,
+    required this.silver,
+    required this.shadow,
+    required this.highlight,
   });
 
   static const light = AppColors(
@@ -60,6 +64,10 @@ final class AppColors extends ThemeExtension<AppColors> {
     divider: Color(0xFFEFECE7),
     progressTrack: Color(0xFFEFEAE4),
     progressFill: Color(0xFFE0532B),
+    bronze: Color(0xFFC98252),
+    silver: Color(0xFF7A8499),
+    shadow: Color(0xFF1B1C26),
+    highlight: Color(0x00FFFFFF),
   );
 
   static const dark = AppColors(
@@ -88,6 +96,10 @@ final class AppColors extends ThemeExtension<AppColors> {
     divider: Color(0xFF232633),
     progressTrack: Color(0xFF262938),
     progressFill: Color(0xFFFF7A47),
+    bronze: Color(0xFFD08A5B),
+    silver: Color(0xFFA9B2C6),
+    shadow: Color(0x00000000),
+    highlight: Color(0x0FFFFFFF),
   );
 
   final Color primary;
@@ -124,6 +136,21 @@ final class AppColors extends ThemeExtension<AppColors> {
   final Color progressTrack;
   final Color progressFill;
 
+  /// Achievement tiers. Gold is [accent].
+  final Color bronze;
+  final Color silver;
+
+  /// The tint of elevation shadows. Transparent in the dark theme, which
+  /// shows elevation with lighter surfaces and a [highlight] border.
+  final Color shadow;
+  final Color highlight;
+
+  /// Ember to saffron. Only for streak milestones and level badges.
+  LinearGradient get milestoneGradient => LinearGradient(
+    // Starts a little past ember, so that [onAccent] text stays readable.
+    colors: [Color.lerp(primaryVivid, accent, 0.25)!, accent],
+  );
+
   @override
   AppColors copyWith({
     Color? primary,
@@ -151,6 +178,10 @@ final class AppColors extends ThemeExtension<AppColors> {
     Color? divider,
     Color? progressTrack,
     Color? progressFill,
+    Color? bronze,
+    Color? silver,
+    Color? shadow,
+    Color? highlight,
   }) {
     return AppColors(
       primary: primary ?? this.primary,
@@ -178,6 +209,10 @@ final class AppColors extends ThemeExtension<AppColors> {
       divider: divider ?? this.divider,
       progressTrack: progressTrack ?? this.progressTrack,
       progressFill: progressFill ?? this.progressFill,
+      bronze: bronze ?? this.bronze,
+      silver: silver ?? this.silver,
+      shadow: shadow ?? this.shadow,
+      highlight: highlight ?? this.highlight,
     );
   }
 
@@ -218,6 +253,10 @@ final class AppColors extends ThemeExtension<AppColors> {
       divider: Color.lerp(divider, other.divider, t)!,
       progressTrack: Color.lerp(progressTrack, other.progressTrack, t)!,
       progressFill: Color.lerp(progressFill, other.progressFill, t)!,
+      bronze: Color.lerp(bronze, other.bronze, t)!,
+      silver: Color.lerp(silver, other.silver, t)!,
+      shadow: Color.lerp(shadow, other.shadow, t)!,
+      highlight: Color.lerp(highlight, other.highlight, t)!,
     );
   }
 }

@@ -55,13 +55,11 @@ components. Full specification in `design_system.md`.
 
 **Exports:** `AppTheme.light()/dark()`, token classes (`AppColors`,
 `AppSpacing`, `AppRadii`, `AppMotion`, `AppTypography`, `AppElevation`),
-`context.colors` / `context.motion` extensions, `HabitPalette`,
-`HabitIcons`, `AppChartTheme`, and every component listed in
+`context.colors` / `context.motion` extensions, `HabitColor`,
+`HabitIcon`, `AppIcons`, `AppChartTheme` (Phase 6), and every component listed in
 `design_system.md` §7. That table is the single source of truth for the
 component list.
-**Test utils:** `package:design_system/testing.dart` exports `pumpApp`.
-
-**Depends on:** `flutter`, `flutter_animate`. Charts come from `fl_chart`,
+**Depends on:** `flutter`, `intl` (number formats). Charts come from `fl_chart`,
 which is used inside `analytics` and styled through design-system chart
 tokens (`AppChartTheme`). `design_system` does not depend on `fl_chart`.
 
@@ -208,11 +206,15 @@ lib/
     composition/
       app_composition.dart     # builds every module
       adapters/                # e.g. NotificationReminderScheduler implements HabitReminderScheduler
+    launch/                    # LaunchController (splash → onboarding → ready), onboarding flag
+    gallery/                   # component gallery, debug builds only
     router/
-      app_router.dart          # GoRouter, redirect on SessionCubit + onboarding flag
+      app_router.dart          # GoRouter, listens to LaunchController (and SessionCubit from Phase 3)
+      launch_redirect.dart     # pure redirect rules
       routes.dart              # path constants
     shell/
       app_shell.dart           # StatefulShellRoute scaffold + AppBottomNavigation
+      fade_through_tabs.dart   # transition between tabs
       splash_page.dart
       onboarding/              # onboarding pages (app-level marketing UI, no business logic)
 ```
@@ -225,6 +227,7 @@ tab scaffold. They are app-level concerns that belong to no feature.
 ```
 /splash
 /onboarding
+/gallery                       (debug builds only)
 /auth/sign-in   /auth/sign-up   /auth/forgot-password   /auth/reset-password
 StatefulShellRoute (bottom nav):
   /today                       (tracking.TodayPage)

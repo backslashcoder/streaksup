@@ -1,3 +1,4 @@
+import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:profile/src/domain/entities/theme_preference.dart';
@@ -23,6 +24,7 @@ class ThemePreferenceSelector extends StatelessWidget {
             }),
           ),
       ],
+      selectedIcon: const Icon(AppIcons.check),
       selected: {context.watch<ThemeCubit>().state},
       onSelectionChanged: (selection) =>
           context.read<ThemeCubit>().select(selection.single),

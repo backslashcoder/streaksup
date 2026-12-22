@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,6 +14,7 @@ Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   const logger = DeveloperLogger();
   _installErrorHooks(logger);
+  registerFontLicenses();
 
   try {
     final composition = await AppComposition.create(

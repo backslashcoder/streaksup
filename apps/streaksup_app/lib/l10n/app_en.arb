@@ -20,5 +20,53 @@
   "startupErrorBody": "Close the app and open it again. If this keeps happening, reinstall the app.",
   "@startupErrorBody": {
     "description": "Advice shown when the app fails while starting"
+  },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "Button that leaves the onboarding early"
+  },
+  "onboardingNext": "Next",
+  "@onboardingNext": {
+    "description": "Button that opens the next onboarding page"
+  },
+  "onboardingGetStarted": "Get started",
+  "@onboardingGetStarted": {
+    "description": "Button on the last onboarding page"
+  },
+  "onboardingProgress": "Page {page} of {count}",
+  "@onboardingProgress": {
+    "description": "Read by screen readers for the dots below the onboarding pages",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingTitle1": "Small habits. Bigger days.",
+  "@onboardingTitle1": {
+    "description": "Title of the first onboarding page. The slogan of the app"
+  },
+  "onboardingBody1": "Pick the few things that matter to you and check them off in seconds.",
+  "@onboardingBody1": {
+    "description": "Text of the first onboarding page"
+  },
+  "onboardingTitle2": "Streaks that respect your schedule.",
+  "@onboardingTitle2": {
+    "description": "Title of the second onboarding page"
+  },
+  "onboardingBody2": "Choose the days that suit you. Days off never break your streak.",
+  "@onboardingBody2": {
+    "description": "Text of the second onboarding page"
+  },
+  "onboardingTitle3": "Watch consistency add up.",
+  "@onboardingTitle3": {
+    "description": "Title of the third onboarding page"
+  },
+  "onboardingBody3": "See your calendar fill up, one day at a time.",
+  "@onboardingBody3": {
+    "description": "Text of the third onboarding page"
   }
 }

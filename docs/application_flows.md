@@ -32,6 +32,9 @@ finish, and it never blocks on the network: session restore is local.
 3. "Watch consistency add up." Heatmap filling in, then the *Get started*
    CTA → sign-up (secondary: *I have an account* → sign-in).
 
+Until Phase 3 adds accounts, *Get started* and *Skip* lead straight to
+`/today`, and *I have an account* is not shown.
+
 The onboarding-seen flag is stored locally (`shared_preferences`, read by the
 app shell).
 

@@ -44,9 +44,8 @@ below. `go_router` is held back too, for a different reason (D18).
 | `very_good_analysis` | 11.0.0 | `>=11.0.0 <11.1.0` |
 
 Root `environment: sdk: ^3.13.0`. Every other planned package (`go_router`
-17.x, `supabase_flutter` 2.x, `fl_chart` 1.x, `flutter_animate` 4.x,
-`flutter_local_notifications` 23.x, `animations` 3.x, `phosphor_flutter`
-2.x, `google_sign_in` 7.x, `timezone`, `flutter_timezone`) supports Dart
+17.x, `supabase_flutter` 2.x, `fl_chart` 1.x, `flutter_local_notifications`
+23.x, `google_sign_in` 7.x, `timezone`, `flutter_timezone`) supports Dart
 3.13 at its latest version, so they use ordinary caret ranges. When the
 team upgrades the SDK, remove the upper bounds in one change.
 
@@ -329,6 +328,9 @@ turned back on for the barrel APIs in Phase 8.
 | D18 | **`go_router` 17.x, not 18.x.** Version 18 looks for `MaterialApp` from the new `material_ui` package. With the `MaterialApp` built into Flutter 3.47 it finds none and drops the Material page transitions. Move to `go_router` 18 and `material_ui` together, when we upgrade the SDK | Move the whole app to `material_ui` now |
 | D19 | **Application id `io.streaksup.app`** on Android and iOS. It cannot change after the first store release | The generated `io.streaksup.streaksup_app` |
 | D20 | **Feature modules appear with their first dependency.** In Phase 1 only `ProfileModule` exists, because only the theme choice needs one. An empty module class would be dead code | Seven empty stubs |
+| D21 | **Phosphor as bundled font files, without the `phosphor_flutter` package.** Its icon class extends Flutter's `IconData`, which is `final` since Flutter 3.47, so the package does not compile. `AppIcons` and `HabitIcon` name only the glyphs we use, which also lets the build strip the rest from the fonts | Wait for a new release; another icon set |
+| D22 | **Page transitions come from Flutter**, not `package:animations`, which now needs `material_ui` (see D18): predictive back on Android, the native slide on iOS. The fade between tabs is our own small widget. `flutter_animate` is not used either; `StaggeredEntrance` covers what we need | Add both packages |
+| D23 | **Goldens are made on Windows and checked on Linux.** They load the real fonts and allow 0.5% of the pixels to differ, because text smoothing may vary between systems | Goldens in CI only; the blocky test font |
 | D15 | Layout changes from the brief: a Cubit and its state share `presentation/cubit/` (no `state/` folder); the app gets a `shell/` folder for splash, onboarding and the tab scaffold; `analytics` has no `data/` until it needs one; `supabase/seed.sql` is a **file**, not a folder; there is no `melos.yaml` (D4) | Follow the brief's tree literally |
 
 ## 12. Testing architecture (summary)

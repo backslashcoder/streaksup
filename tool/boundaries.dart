@@ -56,7 +56,6 @@ const _restrictedPackages = <String, Set<String>>{
   'supabase_flutter': {'supabase_client'},
   'supabase': {'supabase_client'},
   'flutter_local_notifications': {'notifications'},
-  'phosphor_flutter': {'design_system'},
   'fl_chart': {'analytics'},
   // Ruled out by the project brief.
   'get_it': {},

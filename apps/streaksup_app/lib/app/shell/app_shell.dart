@@ -1,12 +1,12 @@
 import 'package:analytics/analytics.dart';
+import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:habits/habits.dart';
 import 'package:profile/profile.dart';
 import 'package:tracking/tracking.dart';
 
-/// The frame around the four tabs. Phase 2 replaces the stock navigation bar
-/// with the design system's own.
+/// The frame around the four tabs.
 class AppShell extends StatelessWidget {
   const new({required this.navigationShell, super.key});
 
@@ -16,32 +16,32 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
+      bottomNavigationBar: AppBottomNavigation(
         selectedIndex: navigationShell.currentIndex,
         // Tapping the current tab returns to its first page.
-        onDestinationSelected: (index) => navigationShell.goBranch(
+        onSelected: (index) => navigationShell.goBranch(
           index,
           initialLocation: index == navigationShell.currentIndex,
         ),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.today_outlined),
-            selectedIcon: const Icon(Icons.today),
+        items: [
+          AppNavigationItem(
+            icon: AppIcons.today,
+            selectedIcon: AppIcons.todayFill,
             label: TrackingLocalizations.of(context).title,
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.checklist_outlined),
-            selectedIcon: const Icon(Icons.checklist),
+          AppNavigationItem(
+            icon: AppIcons.habits,
+            selectedIcon: AppIcons.habitsFill,
             label: HabitsLocalizations.of(context).title,
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.insights_outlined),
-            selectedIcon: const Icon(Icons.insights),
+          AppNavigationItem(
+            icon: AppIcons.insights,
+            selectedIcon: AppIcons.insightsFill,
             label: AnalyticsLocalizations.of(context).title,
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.person_outline),
-            selectedIcon: const Icon(Icons.person),
+          AppNavigationItem(
+            icon: AppIcons.profile,
+            selectedIcon: AppIcons.profileFill,
             label: ProfileLocalizations.of(context).title,
           ),
         ],

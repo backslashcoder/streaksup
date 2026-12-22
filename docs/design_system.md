@@ -74,13 +74,18 @@ All text/background pairs below were checked against WCAG 2.1
 | `divider` | `#232633` | |
 | `progressTrack` | `#262938` | |
 
-### Habit palette (`HabitPalette`, keyed by `color_key`)
+### Habit palette (`HabitColor`, whose names are the `color_key` values)
 
 Ten curated hues, each with a light and dark variant
-(`base`, `container`, `onContainer`): `ember`, `saffron`, `sage`, `teal`,
-`ocean`, `indigo`, `violet`, `rose`, `slate`, `forest`. Exact values are
-tuned in Phase 2 and **checked by a unit test** (onContainer vs. container
-≥ 4.5:1 in both themes). An unknown key falls back to `slate`.
+(`base`, `onBase`, `container`, `onContainer`): `ember`, `saffron`, `sage`, `teal`,
+`ocean`, `indigo`, `violet`, `rose`, `slate`, `forest`. The
+values are in `habit_color.dart` and **checked by a unit test** in both
+themes: onContainer on container ≥ 4.5:1; onBase on base, and base on the
+surface, ≥ 3:1.
+
+Three more tokens serve single purposes: `bronze` and `silver` for
+achievement tiers (gold is `accent`), and `shadow`/`highlight`, which make
+elevation work in both themes. An unknown key falls back to `slate`.
 
 ### Implementation
 
@@ -154,13 +159,13 @@ inputs) · `lg 16` (cards, tiles) · `xl 24` (bottom sheets, hero cards) ·
 ## 5. Iconography
 
 **✔ DECISION D14 (approved):** Use **Phosphor Icons**
-(`phosphor_flutter`, MIT) in *Regular* for UI and *Fill* for selected
+(MIT) in *Regular* for UI and *Fill* for selected
 states. It has a consistent, friendly stroke style that looks more premium
 than stock Material Icons and covers a wide range of habit concepts
-(barbell, book, drop, moon, leaf…). `HabitIcons` maps about 48 curated
-`icon_key` values to glyphs. Only `design_system` depends on
-`phosphor_flutter`. Features use `HabitIcons` and `AppIcons`, never the
-package directly.
+(barbell, book, drop, moon, leaf…). The names of the 55 curated
+`HabitIcon` values are the `icon_key` values. The fonts are bundled in
+`design_system` (decision D21). Features use `HabitIcon` and `AppIcons`,
+never Material's `Icons`.
 
 ## 6. Motion system
 
@@ -187,11 +192,11 @@ package directly.
 
 | Moment | Spec |
 |---|---|
-| **Habit check** | the tile scales to 0.97 (`micro`) on press → the check circle fills with the habit colour (`short`, `standard`) → the check mark draws (path trim, `short`) → the icon scales 1 → 1.06 → 1 (`pop`) → light haptic. Undo reverses without the overshoot |
+| **Habit check** | the check circle fills with the habit colour (`short`, `standard`) → the check mark draws (path trim, `short`) while the check scales 1 → 1.06 → 1. Pressing the tile itself shrinks its content to 0.97 (`micro`) A light haptic marks the tap. Undo reverses without the overshoot |
 | **Progress ring** | animates its sweep from the old value to the new one (`long`, `standard`). The number in the centre uses `AnimatedCounter` |
-| **Streak increase** | the counter rolls digits vertically (`medium`). At a milestone, the ember→saffron gradient shimmers once and an 8–12 particle burst plays (`celebration`) |
+| **Streak increase** | the counter rolls digits vertically (`medium`). At a milestone, the chip takes the ember→saffron gradient and a burst of 10 particles plays once (`CelebrationBurst`, `celebration`) |
 | **Dashboard entrance** | header fades + slides 8 px (`medium`, `enter`), then list tiles stagger in |
-| **Navigation** | tabs: shared-axis fade-through (`medium`); push: shared-axis horizontal (`long`) using `package:animations`; nav indicator pill slides between items (`medium`) |
+| **Navigation** | tabs: fade-through (`medium`); push: the platform's own transition (decision D22); nav indicator pill slides between items (`medium`) |
 | **Charts** | bars grow from the baseline with a stagger, lines draw left to right (`long`). Changing range crossfades and morphs values (`medium`) |
 | **Badge reveal** | silhouette → scale 0.8→1 (`pop`) + one soft radial glow pulse + XP `AnimatedCounter` |
 | **Level up** | full-width banner slides in, the level number rolls, and it auto-dismisses after 2.5 s |
@@ -202,14 +207,14 @@ package directly.
   `MediaQuery.disableAnimations`. When it is set, transforms become instant,
   crossfades are capped at 150 ms, particles and shimmer are off, and
   counters jump to their final value.
-- **No continuous animation** at rest: no looping pulses, breathing or
+- **No continuous animation** at rest (only a loading skeleton pulses): no looping pulses, breathing or
   marquees.
 - **Performance:** animate only `transform` and `opacity` where possible,
   wrap animated subtrees in `RepaintBoundary`, never rebuild a whole list
   for one tile's animation, and use `AnimatedBuilder` with a `child`
   parameter. Target 60 fps on a mid-range Android device (profiled in
   Phase 8).
-- `flutter_animate` is used for declarative entrance and stagger effects.
+- `StaggeredEntrance` covers entrance and stagger effects.
   Interaction-driven animations (check, ring) use explicit
   `AnimationController`s inside the components, so the design system owns
   them.
@@ -222,12 +227,15 @@ package directly.
 | `SecondaryButton` | outline / tonal | same |
 | `AppTextButton` | inline link | |
 | `AppIconButton` | standard / filled / tonal; min 48×48 hit area | |
-| `AppTextField` | label, hint, error, obscure toggle, prefix icon | focused ring (primary, 1.5 px), error, disabled |
+| `AppTextField` / `AppPasswordField` | label, hint, error, obscure toggle, prefix icon | focused ring (primary, 1.5 px), error, disabled |
 | `AppCard` | `flat` / `raised`, `onTap` | pressed |
 | `ProgressRing` | `value`, `size`, `stroke`, `color`, `center` | animates value changes |
 | `ProgressBar` | linear, rounded, animated | |
-| `HabitTile` | title, subtitle, iconKey, colorKey, streak, completed, onToggle, onTap | pending / completed / disabled (future) / archived |
+| `HabitTile` | title, subtitle, icon, colour, streak, completed, onToggle, onTap | pending / completed / disabled (future) / archived |
 | `CompletionCheck` | colour, value, onChanged | animated per §6 |
+| `StreakChip` | streak, `isMilestone` | none (outline flame) / active / milestone gradient |
+| `CelebrationBurst` | trigger, child | off under reduced motion |
+| `StaggeredEntrance` | index, child | fade only under reduced motion |
 | `SectionHeader` | title, action? | |
 | `AppBottomNavigation` | items, index | sliding pill indicator |
 | `DayStrip` *(tracking-specific → stays in tracking)* | | |
@@ -235,19 +243,25 @@ package directly.
 | `WeekdayPicker` | selected set, `weekStart` | |
 | `ColorSwatchPicker` / `IconPicker` | keys | |
 | `EmptyState` | illustration, title, body, action | |
-| `LoadingState` | `Skeleton` primitives (box, line, circle) with a subtle shimmer that stops under reduced motion | |
+| `LoadingState` | `Skeleton` primitives (box, line, circle) with a gentle pulse that stops under reduced motion | |
 | `ErrorState` | message, retry | |
 | `AchievementBadge` | tier, icon, locked | locked silhouette / unlocked |
 | `AnimatedCounter` | value, style, duration | digit roll |
 | `ConfirmationDialog` | title, body, confirm label, `destructive` | |
 | `showAppBottomSheet` | drag handle, `xl` radius, safe-area aware | |
-| `AppSnackBar` | info / success / error, action | |
+| `showAppSnackBar` | info / success / error, action | |
 
 `DayStrip` is listed here so nobody duplicates it, but it stays in
 `tracking` because only Today uses it. A component moves to the design
 system when a second feature needs it.
 
-## 8. Charts (`AppChartTheme`)
+Text comes in as props, because `design_system` has no strings of its own.
+
+The **component gallery** shows everything on a device: in a debug build,
+open Profile → Component gallery. It can switch theme, text size and
+reduced motion.
+
+## 8. Charts (`AppChartTheme`, built with the charts in Phase 6)
 
 Charts are drawn with `fl_chart` in `analytics`, configured *only* through
 `AppChartTheme` from the design system: gridlines use `divider` (horizontal
@@ -265,4 +279,7 @@ steps from `progressTrack` to `success`.
 - Semantics: `HabitTile` reads "Read 20 pages, 5 day streak, not completed.
   Double tap to complete."
 - Supports 200% text scale, screen readers and reduced motion.
-- Golden tests cover light, dark and 1.5× text scale for every component.
+- Golden tests cover light, dark and 1.5× text for the components, and each
+  is also laid out on a 320 px wide screen at 200% text. After an intended
+  change, run `flutter test --update-goldens` in `design_system` and look at
+  the images before committing them.

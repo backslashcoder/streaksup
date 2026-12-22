@@ -26,6 +26,7 @@ dependencies:
   intl: ^0.20.2
   notifications: ^0.1.0
   profile: ^0.1.0
+  shared_preferences: ^2.5.0
   supabase_client: ^0.1.0
   tracking: ^0.1.0
 
