@@ -32,4 +32,11 @@ jobs:
       - run: dart run melos run format:check
       - run: dart run melos run analyze
       - run: dart run melos run check:boundaries
-      - run: dart run melos run test
+      - name: Test
+        shell: bash # Turns on pipefail
+        run: dart run melos run test 2>&1 | tee "$RUNNER_TEMP/test.log"
+      - name: List the failed tests on the run page
+        if: failure()
+        run: |
+          failures=$(grep -E '\[E\]|Pixel test failed' "$RUNNER_TEMP/test.log" | cut -c1-200 | head -60)
+          echo "::error title=Failed tests::${failures//$'\n'/%0A}"
