@@ -97,12 +97,14 @@ Coverage target: domain ≥ 95% lines, overall ≥ 80%.
 
 ## 7. Supabase workflow
 
-- Local stack: `supabase start` (Docker). The app runs with
+- Local stack: `supabase start` (Docker). `config.jsonc` turns off realtime,
+  edge functions and analytics, which we do not use. The app runs with
   `--dart-define-from-file=env/local.json` (git-ignored; an
   `env/example.json` is committed).
 - Schema changes: `supabase migration new <name>`, write the SQL, then run
   `supabase db reset` locally, run `supabase test db`, and commit.
-- Never commit service-role keys. The app only ever has the **anon** key.
+- Never commit service-role keys. The app only ever has the **publishable**
+  key (Supabase's new name for the anon key).
 - Generated types are not used. Models are written by hand.
 
 ## 8. Git

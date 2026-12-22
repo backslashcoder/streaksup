@@ -1,0 +1,11 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/build/**"
+    - "**/lib/src/l10n/**"
+
+linter:
+  rules:
+    # Turned back on for the package barrels in Phase 8.
+    public_member_api_docs: false

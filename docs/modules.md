@@ -78,7 +78,7 @@ store schema, migrations and outbox primitives shared by feature data layers.
 
 ### `supabase_client`
 
-**Owns:** Supabase initialization, config (URL and anon key from
+**Owns:** Supabase initialization, config (URL and publishable key from
 `--dart-define`), auth storage setup, and mapping exceptions to `Failure`.
 
 **Exports:** `SupabaseConfig`, `SupabaseBootstrap.initialize()`, the

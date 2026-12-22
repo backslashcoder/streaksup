@@ -1,0 +1,7 @@
+arb-dir: lib/l10n
+template-arb-file: tracking_en.arb
+output-dir: lib/src/l10n
+output-localization-file: tracking_localizations.dart
+output-class: TrackingLocalizations
+nullable-getter: false
+format: true

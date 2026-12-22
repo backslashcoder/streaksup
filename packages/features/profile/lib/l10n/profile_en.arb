@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "title": "Profile",
+  "@title": {
+    "description": "Title of the profile tab"
+  },
+  "appearance": "Appearance",
+  "@appearance": {
+    "description": "Heading above the choice of system, light or dark theme"
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Theme option that follows the device setting"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Theme option that is always light"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Theme option that is always dark"
+  }
+}

@@ -11,24 +11,26 @@ skeleton exists.
 **Exit:** decisions D1–D17 and open questions O1–O7 have been reviewed by
 the product owner.
 
-## Phase 1: Monorepo foundation
+## Phase 1: Monorepo foundation ✅ (2026-12-22)
 
 1. Toolchain: pin versions per D1 (Dart 3.13.5), `dart pub global activate
-   melos`, install Supabase CLI, fix Android `cmdline-tools` and licences.
+   melos`, install Supabase CLI. (Android `cmdline-tools` is still missing.
+   Builds work without it.)
 2. Root `pubspec.yaml` (workspace + melos scripts), `analysis_options.yaml`,
    `.gitignore`, `env/example.json`.
 3. `flutter create` the app (`org: io.streaksup`, platforms: android, ios).
-4. Create packages with their barrels and module stubs: `app_core` (with
+4. Create packages with their barrels (modules follow D20): `app_core` (with
    `LocalDate`, `Clock`, `Result`, `Failure`, all tested), `design_system`
    (skeleton + theme infrastructure), `supabase_client`, `notifications`
-   (skeleton), and the seven feature packages (empty barrels).
+   (contract only; the plugin arrives in Phase 6), and the seven feature
+   packages. `profile` already has the theme choice.
    Set up `gen-l10n` for the app and each UI package, with an English template
    ARB (D16), plus a `melos run l10n` script and a `.gitattributes` file
    (`* text=auto eol=lf`).
 5. App: `bootstrap.dart`, `AppComposition`, `GoRouter` with placeholder
    routes, light/dark theme switching.
 6. `tool/check_boundaries.dart` + melos scripts.
-7. `supabase init`, `config.toml`, start the local stack.
+7. `supabase init`, `config.jsonc`, start the local stack.
 8. GitHub Actions CI: format, analyze, test, boundaries.
 
 **Exit:** `melos bootstrap`, `analyze`, `test` and `check:boundaries` are

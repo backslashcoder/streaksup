@@ -1,0 +1,7 @@
+arb-dir: lib/l10n
+template-arb-file: challenges_en.arb
+output-dir: lib/src/l10n
+output-localization-file: challenges_localizations.dart
+output-class: ChallengesLocalizations
+nullable-getter: false
+format: true

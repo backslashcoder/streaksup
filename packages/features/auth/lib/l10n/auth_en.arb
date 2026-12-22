@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "title": "Sign in",
+  "@title": {
+    "description": "Title of the sign-in screen"
+  }
+}

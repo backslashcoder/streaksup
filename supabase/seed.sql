@@ -1,0 +1,3 @@
+-- Local development data only. Applied by `supabase db reset`, never to
+-- production. Production data (such as the achievements catalog) belongs in
+-- a migration. Demo data is added here as each feature's tables land.

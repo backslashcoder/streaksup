@@ -1,0 +1,39 @@
+name: streaksup_app
+description: Small habits. Bigger days.
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  achievements: ^0.1.0
+  analytics: ^0.1.0
+  app_core: ^0.1.0
+  auth: ^0.1.0
+  challenges: ^0.1.0
+  design_system: ^0.1.0
+  flutter:
+    sdk: flutter
+  # Pinned for Dart 3.13 (decision D1).
+  flutter_bloc: ">=9.1.2 <9.1.3"
+  flutter_localizations:
+    sdk: flutter
+  # 18.x expects MaterialApp from package:material_ui (decision D18).
+  go_router: ^17.5.0
+  habits: ^0.1.0
+  intl: ^0.20.2
+  notifications: ^0.1.0
+  profile: ^0.1.0
+  supabase_client: ^0.1.0
+  tracking: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  shared_preferences_platform_interface: ^2.4.0
+
+flutter:
+  generate: true
+  uses-material-design: true

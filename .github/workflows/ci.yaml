@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.6 # Decision D1
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Localizations are up to date
+        run: |
+          dart run melos run l10n
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - run: dart run melos run format:check
+      - run: dart run melos run analyze
+      - run: dart run melos run check:boundaries
+      - run: dart run melos run test

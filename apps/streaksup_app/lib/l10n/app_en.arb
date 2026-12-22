@@ -1,0 +1,24 @@
+{
+  "@@locale": "en",
+  "appTitle": "StreaksUp",
+  "@appTitle": {
+    "description": "Name of the app, shown in the system app switcher"
+  },
+  "placeholderBody": "This screen arrives in phase {phase}.",
+  "@placeholderBody": {
+    "description": "Shown during development on screens that are not built yet",
+    "placeholders": {
+      "phase": {
+        "type": "int"
+      }
+    }
+  },
+  "startupErrorTitle": "StreaksUp couldn't start",
+  "@startupErrorTitle": {
+    "description": "Heading shown when the app fails while starting"
+  },
+  "startupErrorBody": "Close the app and open it again. If this keeps happening, reinstall the app.",
+  "@startupErrorBody": {
+    "description": "Advice shown when the app fails while starting"
+  }
+}

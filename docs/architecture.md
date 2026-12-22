@@ -22,18 +22,19 @@ change the original brief or fill a gap in it. They are collected in §11.
 |---|---|---|
 | Flutter | 3.47.6 stable | |
 | Dart | 3.13.5 | Pub workspaces available (≥ 3.6) |
-| Melos | not installed | Install with `dart pub global activate melos` (8.x) |
-| Supabase CLI | not installed | Needed for local stack and migrations (Phase 1) |
+| Melos | 8.11.1 | Workspace dev dependency, so `dart run melos` works with no global install |
+| Supabase CLI | 3.7.0 | `npm install -g supabase` |
 | Docker | 29.9.3 | Required by `supabase start` |
 | Node | 24.21 | Optional (`npx supabase`) |
-| Android SDK | 36 | `cmdline-tools` missing, licences not accepted |
+| Android SDK | 36, 37 | `cmdline-tools` missing: `flutter doctor` warns, but builds work |
 | Java/JDK | not on PATH | Android Studio's bundled JBR is enough |
 | iOS | n/a | Windows host: iOS builds need macOS or CI later |
 
 **✔ DECISION D1: stay on the installed SDK and pin.** The newest
 `flutter_bloc` (9.1.3+), `bloc` (9.2.3), `bloc_test` (10.0.2) and
 `very_good_analysis` (11.1.0) need Dart ^3.14, but the installed SDK is
-3.13.5. **Approved:** keep Flutter 3.47.6 / Dart 3.13.5 and pin:
+3.13.5. **Approved:** keep Flutter 3.47.6 / Dart 3.13.5 and pin the packages
+below. `go_router` is held back too, for a different reason (D18).
 
 | Package | Pinned to | Constraint |
 |---|---|---|
@@ -43,7 +44,7 @@ change the original brief or fill a gap in it. They are collected in §11.
 | `very_good_analysis` | 11.0.0 | `>=11.0.0 <11.1.0` |
 
 Root `environment: sdk: ^3.13.0`. Every other planned package (`go_router`
-18.x, `supabase_flutter` 2.x, `fl_chart` 1.x, `flutter_animate` 4.x,
+17.x, `supabase_flutter` 2.x, `fl_chart` 1.x, `flutter_animate` 4.x,
 `flutter_local_notifications` 23.x, `animations` 3.x, `phosphor_flutter`
 2.x, `google_sign_in` 7.x, `timezone`, `flutter_timezone`) supports Dart
 3.13 at its latest version, so they use ordinary caret ranges. When the
@@ -115,7 +116,7 @@ Arrows point to the package being depended on. The graph has no cycles.
    design_system      (Flutter only; no internal deps)
    supabase_client ──▶ app_core
    notifications ────▶ app_core
-   app_core           (pure Dart; no deps)
+   app_core           (pure Dart; no internal deps)
 ```
 
 Every feature depends on `app_core` and `design_system`. Features with a
@@ -292,14 +293,11 @@ workspace:
 dev_dependencies:
   melos: ^8.11.0
 melos:
-  scripts:
-    analyze: dart analyze --fatal-infos .
-    format:check: dart format --set-exit-if-changed .
-    test:
-      exec: flutter test
-      packageFilters: { dirExists: test }
-    check:boundaries: dart run tool/check_boundaries.dart
+  scripts:   # analyze, format, format:check, test, check:boundaries, l10n
 ```
+
+The root `pubspec.yaml` holds the full list. The allowed dependency graph is
+encoded in `tool/boundaries.dart`; change it together with §5.
 
 Each member package sets `resolution: workspace`. The workspace shares one
 lockfile and one resolution, which rules out version drift between packages.
@@ -328,6 +326,9 @@ turned back on for the barrel APIs in Phase 8.
 | D14 | ✔ Phosphor icons (see `design_system.md` §5) | Material Symbols |
 | D16 | ✔ **Localization from Phase 1.** English only at launch, but no hard-coded user-facing strings. Each package with UI owns its ARB files and its generated localizations class (`HabitsLocalizations`, …), built with Flutter's official `gen-l10n`. Generated files are committed, and CI checks they are up to date. The app registers every delegate and declares `supportedLocales`. Adding a language means adding `*_<locale>.arb` files, with no code changes. This is the one code generation step we accept, because it is official tooling and gives type-safe strings | One app-level ARB (breaks package boundaries); plain string constants (makes adding a language later a rewrite) |
 | D17 | ✔ **Edit window = 7 days.** Completions can be added or undone only for today and the 6 days before it. Older days are read-only. A habit's start date must be within the same window or in the future | Any date since the habit started |
+| D18 | **`go_router` 17.x, not 18.x.** Version 18 looks for `MaterialApp` from the new `material_ui` package. With the `MaterialApp` built into Flutter 3.47 it finds none and drops the Material page transitions. Move to `go_router` 18 and `material_ui` together, when we upgrade the SDK | Move the whole app to `material_ui` now |
+| D19 | **Application id `io.streaksup.app`** on Android and iOS. It cannot change after the first store release | The generated `io.streaksup.streaksup_app` |
+| D20 | **Feature modules appear with their first dependency.** In Phase 1 only `ProfileModule` exists, because only the theme choice needs one. An empty module class would be dead code | Seven empty stubs |
 | D15 | Layout changes from the brief: a Cubit and its state share `presentation/cubit/` (no `state/` folder); the app gets a `shell/` folder for splash, onboarding and the tab scaffold; `analytics` has no `data/` until it needs one; `supabase/seed.sql` is a **file**, not a folder; there is no `melos.yaml` (D4) | Follow the brief's tree literally |
 
 ## 12. Testing architecture (summary)

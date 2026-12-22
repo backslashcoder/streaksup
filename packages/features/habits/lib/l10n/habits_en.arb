@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "title": "Habits",
+  "@title": {
+    "description": "Title of the tab that lists the habits"
+  }
+}

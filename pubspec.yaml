@@ -1,0 +1,77 @@
+name: streaksup_workspace
+description: Workspace root for the StreaksUp monorepo.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+workspace:
+  - apps/streaksup_app
+  - packages/core/app_core
+  - packages/core/design_system
+  - packages/integrations/notifications
+  - packages/integrations/supabase_client
+  - packages/features/achievements
+  - packages/features/analytics
+  - packages/features/auth
+  - packages/features/challenges
+  - packages/features/habits
+  - packages/features/profile
+  - packages/features/tracking
+
+dev_dependencies:
+  melos: ^8.11.1
+  path: ^1.9.1
+  test: ^1.25.0
+  # Pinned for Dart 3.13 (decision D1).
+  very_good_analysis: ">=11.0.0 <11.1.0"
+  yaml: ^3.1.3
+
+melos:
+  scripts:
+    analyze:
+      description: Analyze the whole workspace. Infos are failures.
+      run: dart analyze --fatal-infos .
+
+    format:
+      description: Format every Dart file.
+      run: dart format .
+
+    format:check:
+      description: Fail if any Dart file is not formatted.
+      run: dart format --output=none --set-exit-if-changed .
+
+    test:
+      description: Run every test in the workspace.
+      steps:
+        - test:tool
+        - test:dart
+        - test:flutter
+
+    test:tool:
+      description: Test the workspace tooling.
+      run: dart test
+
+    test:dart:
+      description: Test the pure Dart packages.
+      exec: dart test
+      packageFilters:
+        flutter: false
+        dirExists: test
+
+    test:flutter:
+      description: Test the Flutter packages.
+      exec: flutter test
+      packageFilters:
+        flutter: true
+        dirExists: test
+
+    check:boundaries:
+      description: Fail if a package breaks the dependency rules.
+      run: dart run tool/check_boundaries.dart
+
+    l10n:
+      description: Regenerate localizations for every package that has them.
+      exec: flutter gen-l10n
+      packageFilters:
+        fileExists: l10n.yaml

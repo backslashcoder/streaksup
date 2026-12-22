@@ -1,0 +1,19 @@
+name: supabase_client
+description: Supabase setup and error mapping for StreaksUp.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  app_core: ^0.1.0
+  flutter:
+    sdk: flutter
+  http: ^1.6.0
+  supabase_flutter: ^2.18.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
