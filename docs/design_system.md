@@ -281,5 +281,5 @@ steps from `progressTrack` to `success`.
 - Supports 200% text scale, screen readers and reduced motion.
 - Golden tests cover light, dark and 1.5× text for the components, and each
   is also laid out on a 320 px wide screen at 200% text. After an intended
-  change, run `flutter test --update-goldens` in `design_system` and look at
-  the images before committing them.
+  change, run `flutter test --update-goldens` in `design_system` on Windows
+  and look at the images before committing them.

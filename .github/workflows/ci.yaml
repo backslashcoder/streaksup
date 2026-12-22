@@ -40,3 +40,18 @@ jobs:
         run: |
           failures=$(grep -E '\[E\]|Pixel test failed' "$RUNNER_TEMP/test.log" | cut -c1-200 | head -60)
           echo "::error title=Failed tests::${failures//$'\n'/%0A}"
+
+  # The golden images are made on Windows and only match there.
+  goldens:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.6 # Decision D1
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter test test/golden_test.dart
+        working-directory: packages/core/design_system

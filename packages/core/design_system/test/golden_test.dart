@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -314,6 +316,10 @@ class _Sheet extends StatelessWidget {
   );
 }
 
+/// Each system smooths edges differently, so the images only match where they
+/// were made. CI has a Windows job for them.
+final bool _skipGoldens = !Platform.isWindows;
+
 void main() {
   for (final MapEntry(key: name, value: (height, sheet)) in _sheets.entries) {
     for (final (variant, dark, textScale) in [
@@ -335,7 +341,7 @@ void main() {
         );
         // Stops the loading animation before the test ends.
         await tester.pumpWidget(const SizedBox());
-      });
+      }, skip: _skipGoldens);
     }
 
     testWidgets('$name fits a small screen at 200% text', (tester) async {
