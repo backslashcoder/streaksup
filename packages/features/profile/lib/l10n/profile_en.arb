@@ -1,23 +1,29 @@
 {
   "@@locale": "en",
-  "title": "Profile",
-  "@title": {
-    "description": "Title of the profile tab"
-  },
+  "title": "Profile & Settings",
+  "subtitle": "Make StreaksUp feel like yours.",
+  "profileTitle": "Your profile",
+  "profileCaption": "Personalize how you appear in this demo.",
+  "name": "Name",
+  "email": "Email",
+  "saveProfile": "Save profile",
+  "profileSaved": "Profile updated for this session.",
+  "profileInvalid": "Enter your name and a valid email address.",
+  "preferences": "Preferences",
+  "preferencesCaption": "Choose your look and reminder settings.",
   "appearance": "Appearance",
-  "@appearance": {
-    "description": "Heading above the choice of system, light or dark theme"
-  },
-  "themeSystem": "System",
-  "@themeSystem": {
-    "description": "Theme option that follows the device setting"
-  },
   "themeLight": "Light",
-  "@themeLight": {
-    "description": "Theme option that is always light"
-  },
   "themeDark": "Dark",
-  "@themeDark": {
-    "description": "Theme option that is always dark"
-  }
+  "inAppReminders": "In-app reminders",
+  "inAppRemindersCaption": "Show upcoming habit times here. No push or email is sent.",
+  "explore": "Explore StreaksUp",
+  "exploreCaption": "See your goals and milestones.",
+  "challenges": "Challenges",
+  "achievements": "Achievements",
+  "account": "Account & privacy",
+  "accountCaption": "This prototype doesn’t store data after a reload.",
+  "privacy": "Privacy and demo data",
+  "privacyBody": "Changes stay in this browser tab until it reloads. Sign-in and password forms are previews and do not send credentials.",
+  "previewSignIn": "Preview sign in",
+  "logOut": "Log out of demo"
 }

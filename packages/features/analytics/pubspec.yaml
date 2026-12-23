@@ -12,11 +12,17 @@ dependencies:
   design_system: ^0.1.0
   flutter:
     sdk: flutter
+  # Pinned for Dart 3.13 (decision D1).
+  flutter_bloc: ">=9.1.2 <9.1.3"
   flutter_localizations:
     sdk: flutter
   habits: ^0.1.0
   intl: ^0.20.2
   tracking: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
 
 flutter:
   generate: true

@@ -9,6 +9,9 @@ import 'package:profile/profile.dart';
 import 'package:streaksup_app/src/l10n/app_localizations.dart';
 import 'package:tracking/tracking.dart';
 
+export 'package:streaksup_app/src/l10n/app_localizations.dart'
+    show AppLocalizations;
+
 /// The languages the app offers. Every package needs an ARB file for each.
 const List<Locale> supportedLocales = AppLocalizations.supportedLocales;
 

@@ -1,72 +1,104 @@
 {
   "@@locale": "en",
   "appTitle": "StreaksUp",
-  "@appTitle": {
-    "description": "Name of the app, shown in the system app switcher"
-  },
-  "placeholderBody": "This screen arrives in phase {phase}.",
-  "@placeholderBody": {
-    "description": "Shown during development on screens that are not built yet",
+  "workspace": "Workspace",
+  "workspaceCaps": "WORKSPACE",
+  "mainNavigation": "Main navigation",
+  "home": "StreaksUp home",
+  "overview": "Overview",
+  "myHabits": "My Habits",
+  "calendar": "Calendar",
+  "analytics": "Analytics",
+  "challenges": "Challenges",
+  "achievements": "Achievements",
+  "settings": "Settings",
+  "habitDetails": "Habit details",
+  "tabHome": "Home",
+  "tabHabits": "Habits",
+  "tabProgress": "Progress",
+  "tabProfile": "Profile",
+  "openProfile": "Open profile",
+  "personalWorkspace": "Personal workspace",
+  "mottoFirst": "Small habits.",
+  "mottoSecond": "Bigger days.",
+  "reminders": "Reminders",
+  "upcomingReminders": "Upcoming reminders",
+  "closeReminders": "Close reminders",
+  "upcomingRemindersCaption": "A look at the rest of your day.",
+  "greetingMorning": "Good morning, {name}.",
+  "@greetingMorning": {
     "placeholders": {
-      "phase": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "Good afternoon, {name}.",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "Good evening, {name}.",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewSubtitle": "Your consistency is paying off. Let’s make today count.",
+  "newHabit": "New habit",
+  "todaysProgress": "TODAY’S PROGRESS",
+  "heroCountLead": "{done} of {total} habits",
+  "@heroCountLead": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
         "type": "int"
       }
     }
   },
-  "startupErrorTitle": "StreaksUp couldn't start",
-  "@startupErrorTitle": {
-    "description": "Heading shown when the app fails while starting"
-  },
-  "startupErrorBody": "Close the app and open it again. If this keeps happening, reinstall the app.",
-  "@startupErrorBody": {
-    "description": "Advice shown when the app fails while starting"
-  },
-  "onboardingSkip": "Skip",
-  "@onboardingSkip": {
-    "description": "Button that leaves the onboarding early"
-  },
-  "onboardingNext": "Next",
-  "@onboardingNext": {
-    "description": "Button that opens the next onboarding page"
-  },
-  "onboardingGetStarted": "Get started",
-  "@onboardingGetStarted": {
-    "description": "Button on the last onboarding page"
-  },
-  "onboardingProgress": "Page {page} of {count}",
-  "@onboardingProgress": {
-    "description": "Read by screen readers for the dots below the onboarding pages",
+  "heroCountTail": "complete",
+  "heroNone": "Add a habit to take your first step.",
+  "heroAll": "You showed up for every habit today.",
+  "heroSome": "Small steps add up. Keep showing up for yourself.",
+  "heroComplete": "Complete",
+  "percent": "{value}%",
+  "@percent": {
     "placeholders": {
-      "page": {
+      "value": {
         "type": "int"
-      },
+      }
+    }
+  },
+  "currentStreak": "Current streak",
+  "streakDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@streakDays": {
+    "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "onboardingTitle1": "Small habits. Bigger days.",
-  "@onboardingTitle1": {
-    "description": "Title of the first onboarding page. The slogan of the app"
-  },
-  "onboardingBody1": "Pick the few things that matter to you and check them off in seconds.",
-  "@onboardingBody1": {
-    "description": "Text of the first onboarding page"
-  },
-  "onboardingTitle2": "Streaks that respect your schedule.",
-  "@onboardingTitle2": {
-    "description": "Title of the second onboarding page"
-  },
-  "onboardingBody2": "Choose the days that suit you. Days off never break your streak.",
-  "@onboardingBody2": {
-    "description": "Text of the second onboarding page"
-  },
-  "onboardingTitle3": "Watch consistency add up.",
-  "@onboardingTitle3": {
-    "description": "Title of the third onboarding page"
-  },
-  "onboardingBody3": "See your calendar fill up, one day at a time.",
-  "@onboardingBody3": {
-    "description": "Text of the third onboarding page"
-  }
+  "currentStreakCaption": "Keep the momentum",
+  "totalCompletions": "Total completions",
+  "totalCompletionsCaption": "Habits checked off",
+  "weeklyConsistency": "Weekly consistency",
+  "weeklyConsistencyCaption": "Across the last 7 days",
+  "todaysHabits": "Today’s habits",
+  "todaysHabitsCaption": "A little progress goes a long way.",
+  "viewAll": "View all",
+  "weeklyChartCaption": "How you showed up this week.",
+  "recentAchievements": "Recent achievements",
+  "welcome": "Welcome to the StreaksUp demo.",
+  "startupErrorTitle": "StreaksUp couldn’t start",
+  "startupErrorBody": "Reload the page to try again.",
+  "notFoundTitle": "Page not found",
+  "notFoundBody": "This address doesn’t lead anywhere.",
+  "backToOverview": "Back to Overview"
 }

@@ -1,138 +1,61 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
 
-/// The type scale. See `docs/design_system.md` §3.
-///
-/// The styles carry no colour, so text takes the colour of its surroundings.
+/// The text styles. Inter is for reading, Manrope for headings and figures.
 abstract final class AppTypography {
-  static const _jakarta = 'packages/design_system/PlusJakartaSans';
-  static const _inter = 'packages/design_system/Inter';
-
-  /// Digits of equal width, so that changing numbers do not shift.
-  static const tabularFigures = [FontFeature.tabularFigures()];
-
-  static const displayHero = TextStyle(
-    fontFamily: _jakarta,
-    fontSize: 56,
-    height: 60 / 56,
-    fontWeight: FontWeight.w800,
-    letterSpacing: -1.5,
-    fontFeatures: tabularFigures,
-  );
-
-  static const display = TextStyle(
-    fontFamily: _jakarta,
-    fontSize: 40,
-    height: 46 / 40,
-    fontWeight: FontWeight.w800,
-    letterSpacing: -1,
-    fontFeatures: tabularFigures,
-  );
-
-  static const headlineLarge = TextStyle(
-    fontFamily: _jakarta,
-    fontSize: 28,
-    height: 34 / 28,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.5,
-  );
-
-  static const headlineSmall = TextStyle(
-    fontFamily: _jakarta,
-    fontSize: 24,
-    height: 30 / 24,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.3,
-  );
-
-  static const titleLarge = TextStyle(
-    fontFamily: _jakarta,
-    fontSize: 20,
-    height: 26 / 20,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.2,
-  );
-
-  static const titleMedium = TextStyle(
-    fontFamily: _jakarta,
-    fontSize: 17,
-    height: 22 / 17,
-    fontWeight: FontWeight.w600,
-    letterSpacing: -0.1,
-  );
-
-  static const titleSmall = TextStyle(
-    fontFamily: _jakarta,
-    fontSize: 15,
-    height: 20 / 15,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0,
-  );
-
-  static const bodyLarge = TextStyle(
-    fontFamily: _inter,
-    fontSize: 16,
-    height: 24 / 16,
-    fontWeight: FontWeight.w400,
-    letterSpacing: 0,
-  );
-
-  static const bodyMedium = TextStyle(
-    fontFamily: _inter,
+  static const body = TextStyle(
+    fontFamily: 'packages/design_system/Inter',
     fontSize: 14,
     height: 20 / 14,
     fontWeight: FontWeight.w400,
     letterSpacing: 0,
+    leadingDistribution: TextLeadingDistribution.even,
+    decoration: TextDecoration.none,
+  );
+  static final TextStyle bodyRelaxed = body.copyWith(height: 24 / 14);
+  static final TextStyle medium = body.copyWith(fontWeight: FontWeight.w500);
+  static final TextStyle semibold = body.copyWith(fontWeight: FontWeight.w600);
+  static final TextStyle bold = body.copyWith(fontWeight: FontWeight.w700);
+
+  /// The labels of the charts.
+  static final TextStyle tiny = body.copyWith(fontSize: 12, height: 1.5);
+
+  /// Chips and uppercase labels.
+  static final TextStyle caps = bold.copyWith(fontSize: 12, height: 16 / 12);
+
+  /// Panel headings.
+  static final TextStyle heading = display(19, tracking: -.035);
+
+  /// Manrope at [size], with [tracking] in ems as in the reference.
+  static TextStyle display(
+    double size, {
+    double height = 1.5,
+    double tracking = 0,
+  }) => TextStyle(
+    fontFamily: 'packages/design_system/Manrope',
+    fontSize: size,
+    height: height,
+    fontWeight: FontWeight.w800,
+    letterSpacing: size * tracking,
+    leadingDistribution: TextLeadingDistribution.even,
+    decoration: TextDecoration.none,
+    // CSS drops the ligatures of text with letter spacing.
+    fontFeatures: tracking == 0
+        ? null
+        : const [FontFeature.disable('liga'), FontFeature.disable('clig')],
   );
 
-  static const labelLarge = TextStyle(
-    fontFamily: _inter,
-    fontSize: 15,
-    height: 20 / 15,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.1,
-  );
-
-  static const labelMedium = TextStyle(
-    fontFamily: _inter,
-    fontSize: 13,
-    height: 16 / 13,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.2,
-  );
-
-  static const caption = TextStyle(
-    fontFamily: _inter,
-    fontSize: 12,
-    height: 16 / 12,
-    fontWeight: FontWeight.w500,
-    letterSpacing: 0.2,
-  );
-
-  /// Pass upper-case text.
-  static const overline = TextStyle(
-    fontFamily: _inter,
-    fontSize: 11,
-    height: 14 / 11,
-    fontWeight: FontWeight.w700,
-    letterSpacing: 1,
-  );
-
-  /// Fills Material's text theme, for the stock widgets we still use.
-  static const materialTextTheme = TextTheme(
-    displayLarge: displayHero,
-    displayMedium: display,
-    displaySmall: display,
-    headlineLarge: headlineLarge,
-    headlineMedium: headlineLarge,
-    headlineSmall: headlineSmall,
-    titleLarge: titleLarge,
-    titleMedium: titleMedium,
-    titleSmall: titleSmall,
-    bodyLarge: bodyLarge,
-    bodyMedium: bodyMedium,
-    bodySmall: caption,
-    labelLarge: labelLarge,
-    labelMedium: labelMedium,
-    labelSmall: caption,
-  );
+  /// Where a browser puts the baseline of a line: it rounds the metrics of
+  /// the font first.
+  static double browserBaseline(
+    TextStyle style,
+    double fontSize,
+    double lineHeight,
+  ) {
+    final (ascent, descent) = style.fontFamily!.endsWith('Manrope')
+        ? (1.066, .3)
+        : (.96875, .2412);
+    final up = (fontSize * ascent).round();
+    final down = (fontSize * descent).round();
+    return up + ((lineHeight - up - down) / 2).floorToDouble();
+  }
 }

@@ -97,11 +97,137 @@ abstract class AnalyticsLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// Title of the tab that shows progress over time
+  /// No description provided for @title.
   ///
   /// In en, this message translates to:
-  /// **'Insights'**
+  /// **'Analytics'**
   String get title;
+
+  /// No description provided for @subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A clearer picture of how you’re showing up.'**
+  String get subtitle;
+
+  /// No description provided for @weeklyConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly consistency'**
+  String get weeklyConsistency;
+
+  /// No description provided for @last7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get last7Days;
+
+  /// No description provided for @monthlyConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly consistency'**
+  String get monthlyConsistency;
+
+  /// No description provided for @last30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get last30Days;
+
+  /// No description provided for @overallCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall completion'**
+  String get overallCompletion;
+
+  /// No description provided for @allScheduledDays.
+  ///
+  /// In en, this message translates to:
+  /// **'All scheduled days'**
+  String get allScheduledDays;
+
+  /// No description provided for @currentStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get currentStreak;
+
+  /// No description provided for @currentStreakCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with at least one completion'**
+  String get currentStreakCaption;
+
+  /// No description provided for @longestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak'**
+  String get longestStreak;
+
+  /// No description provided for @longestStreakCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal best'**
+  String get longestStreakCaption;
+
+  /// No description provided for @bestHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Best performing habit'**
+  String get bestHabit;
+
+  /// No description provided for @noActiveHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'No active habits yet'**
+  String get noActiveHabits;
+
+  /// No description provided for @weeklyTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly trend'**
+  String get weeklyTrend;
+
+  /// No description provided for @weeklyTrendCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a bar to see that day’s activity.'**
+  String get weeklyTrendCaption;
+
+  /// No description provided for @heatmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity heatmap'**
+  String get heatmap;
+
+  /// No description provided for @heatmapCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion density over the last 28 days.'**
+  String get heatmapCaption;
+
+  /// No description provided for @days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String days(int count);
+
+  /// No description provided for @percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String percent(int value);
+
+  /// No description provided for @heatmapDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {done} of {planned} complete'**
+  String heatmapDay(String date, int done, int planned);
+
+  /// No description provided for @heatmapSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {done}/{planned} completed'**
+  String heatmapSummary(String date, int done, int planned);
 }
 
 class _AnalyticsLocalizationsDelegate

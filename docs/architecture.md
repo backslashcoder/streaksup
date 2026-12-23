@@ -1,6 +1,6 @@
 # StreaksUp — Architecture
 
-Status: **Phase 0 draft, awaiting review.** Decisions marked **⚑ DECISION**
+Status: current up to Phase 2. Decisions marked **⚑ DECISION**
 change the original brief or fill a gap in it. They are collected in §11.
 
 ---
@@ -311,7 +311,7 @@ turned back on for the barrel APIs in Phase 8.
 |---|---|---|
 | D1 | ✔ Stay on Dart 3.13.5; pin `bloc` 9.2.2, `flutter_bloc` 9.1.2, `bloc_test` 10.0.1, `very_good_analysis` 11.0.0 | Upgrade Flutter |
 | D2 | Hand-written `Result`/`Failure` | Exceptions everywhere; `fpdart` |
-| D3 | **`app_database` is reserved, not created in Phase 1.** The MVP has no local database, and an empty package would be an unnecessary abstraction. It is built in the offline phase (local store + outbox). Until then, theme and onboarding flags use `shared_preferences` inside the owning feature's data layer | Create now with Drift or Isar (premature) |
+| D3 | **`app_database` is reserved, not created in Phase 1.** The MVP has no local database, and an empty package would be an unnecessary abstraction. It is built in the offline phase (local store + outbox). Until then, the theme choice uses `shared_preferences` inside the owning feature's data layer | Create now with Drift or Isar (premature) |
 | D4 | Pub workspaces + Melos 8 config in root `pubspec.yaml` | `melos.yaml` (unsupported in Melos ≥ 7) |
 | D5 | Features take navigation callbacks; only the app imports `go_router` | Each feature exports `GoRoute`s (couples features to the router) |
 | D6 | Schedules are **versioned** (`habit_schedules` with `effective_from`) so editing a schedule never rewrites past streaks | Single schedule on `habits` (historical streaks change when the schedule is edited) |
@@ -319,19 +319,24 @@ turned back on for the barrel APIs in Phase 8.
 | D8 | Habit colour and icon are stored as **token keys** (`'coral'`, `'run'`), not hex values or code points | Hex in DB (ties data to one theme, breaks dark mode) |
 | D9 | `user_statistics` is a **SQL view** (derived) in the MVP, not a table | Trigger-maintained table (redundant state) |
 | D10 | Achievements are evaluated in the client domain and written to `user_achievements` under RLS. They are personal and non-competitive, so client evaluation is acceptable; it can move to an edge function later | Server-side evaluation from day one |
-| D11 | Google sign-in uses **native** `google_sign_in` + `signInWithIdToken` on Android and iOS, which gives a better UX than a browser redirect | `signInWithOAuth` (browser round-trip) |
-| D12 | Fonts are **bundled** assets (Plus Jakarta Sans + Inter, OFL), not `google_fonts` | Runtime font fetching (network dependency, layout flash) |
+| D11 | *Reopened by D24, to settle in Phase 3.* Google sign-in was planned with the native `google_sign_in`. In a browser, `signInWithOAuth` is the usual way | |
+| D12 | Fonts are **bundled** assets (Manrope + Inter, OFL), not `google_fonts` | Runtime font fetching (network dependency, layout flash) |
 | D13 | Feature data sources depend on `supabase_client`, which re-exports `SupabaseClient`, so the Supabase version is pinned in one place | Each feature depends on `supabase_flutter` directly |
-| D14 | ✔ Phosphor icons (see `design_system.md` §5) | Material Symbols |
+| D14 | *Replaced by D24.* Phosphor icons | Material Symbols |
 | D16 | ✔ **Localization from Phase 1.** English only at launch, but no hard-coded user-facing strings. Each package with UI owns its ARB files and its generated localizations class (`HabitsLocalizations`, …), built with Flutter's official `gen-l10n`. Generated files are committed, and CI checks they are up to date. The app registers every delegate and declares `supportedLocales`. Adding a language means adding `*_<locale>.arb` files, with no code changes. This is the one code generation step we accept, because it is official tooling and gives type-safe strings | One app-level ARB (breaks package boundaries); plain string constants (makes adding a language later a rewrite) |
 | D17 | ✔ **Edit window = 7 days.** Completions can be added or undone only for today and the 6 days before it. Older days are read-only. A habit's start date must be within the same window or in the future | Any date since the habit started |
 | D18 | **`go_router` 17.x, not 18.x.** Version 18 looks for `MaterialApp` from the new `material_ui` package. With the `MaterialApp` built into Flutter 3.47 it finds none and drops the Material page transitions. Move to `go_router` 18 and `material_ui` together, when we upgrade the SDK | Move the whole app to `material_ui` now |
 | D19 | **Application id `io.streaksup.app`** on Android and iOS. It cannot change after the first store release | The generated `io.streaksup.streaksup_app` |
 | D20 | **Feature modules appear with their first dependency.** In Phase 1 only `ProfileModule` exists, because only the theme choice needs one. An empty module class would be dead code | Seven empty stubs |
-| D21 | **Phosphor as bundled font files, without the `phosphor_flutter` package.** Its icon class extends Flutter's `IconData`, which is `final` since Flutter 3.47, so the package does not compile. `AppIcons` and `HabitIcon` name only the glyphs we use, which also lets the build strip the rest from the fonts | Wait for a new release; another icon set |
-| D22 | **Page transitions come from Flutter**, not `package:animations`, which now needs `material_ui` (see D18): predictive back on Android, the native slide on iOS. The fade between tabs is our own small widget. `flutter_animate` is not used either; `StaggeredEntrance` covers what we need | Add both packages |
+| D21 | *Replaced by D24.* **Phosphor as bundled font files, without the `phosphor_flutter` package.** Its icon class extends Flutter's `IconData`, which is `final` since Flutter 3.47, so the package does not compile. `AppIcons` and `HabitIcon` name only the glyphs we use, which also lets the build strip the rest from the fonts | Wait for a new release; another icon set |
+| D22 | **Pages change without a transition**, as in the design. `package:animations` and `flutter_animate` are not used | Fades or slides between pages |
 | D23 | **Goldens are made and checked on Windows**, in a CI job of their own, and must match exactly. They use the real fonts. Other systems skip them: Linux smooths edges differently, by more than a wrong letter changes, so no tolerance can tell the two apart | A tolerance on Linux; the blocky test font |
-| D15 | Layout changes from the brief: a Cubit and its state share `presentation/cubit/` (no `state/` folder); the app gets a `shell/` folder for splash, onboarding and the tab scaffold; `analytics` has no `data/` until it needs one; `supabase/seed.sql` is a **file**, not a folder; there is no `melos.yaml` (D4) | Follow the brief's tree literally |
+| D24 | ✔ **A responsive web app that copies the Figma Make design exactly.** The design is the source of truth for layout, colours, type, icons and copy. Android and iOS stay possible, but nothing is designed for them first | The mobile app of the first Phase 2 |
+| D25 | **Demo data sits behind the repository contracts.** `DemoHabitRepository` and `DemoCompletionRepository` keep the design's data in memory, and the app says that it is demo data. Each later phase swaps one for Supabase in the module, with no change to Cubits or pages | Waiting for the backend; data in widgets |
+| D26 | **`path_parsing` reads the icons' SVG paths.** It is small and has no dependencies. `flutter_svg` would add an XML parser for icons that are one path each | `flutter_svg`; an icon font |
+| D27 | **Text and boxes follow CSS layout** (`AppText`, `Box`, `PixelSnap`): exact line heights, letter spacing after each letter, edges on whole pixels. Without them, small roundings add up to visible shifts | Accepting the shifts |
+| D28 | **Path addresses** (`/habits`), not `/#/habits`. The web server must answer unknown paths with `index.html` | Hash addresses |
+| D15 | Layout changes from the brief: a Cubit and its state share `presentation/cubit/` (no `state/` folder); the app gets a `shell/` folder for the navigation around the pages; `analytics` has no `data/` until it needs one; `supabase/seed.sql` is a **file**, not a folder; there is no `melos.yaml` (D4) | Follow the brief's tree literally |
 
 ## 12. Testing architecture (summary)
 

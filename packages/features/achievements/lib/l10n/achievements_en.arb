@@ -1,7 +1,67 @@
 {
   "@@locale": "en",
   "title": "Achievements",
-  "@title": {
-    "description": "Title of the screen that shows badges"
-  }
+  "subtitle": "Celebrate the milestones you’ve earned along the way.",
+  "level": "Level {level}",
+  "@level": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "levelSummary": "{xp} total XP · {unlocked} of {total} unlocked",
+  "@levelSummary": {
+    "placeholders": {
+      "xp": {
+        "type": "String"
+      },
+      "unlocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "xpToNext": "{xp} XP to level {level}",
+  "@xpToNext": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "progressLabel": "Progress",
+  "unlocked": "Unlocked",
+  "locked": "Locked",
+  "recentMilestones": "Recent milestones",
+  "milestone": "{name} · {description}",
+  "@milestone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "noMilestones": "Keep going to unlock your first badge.",
+  "recentEmpty": "Your milestones will appear here.",
+  "firstStepName": "First Step",
+  "firstStepDescription": "Complete your first habit",
+  "onARollName": "On a Roll",
+  "onARollDescription": "Reach a 7-day streak",
+  "habitBuilderName": "Habit Builder",
+  "habitBuilderDescription": "Log 25 habit completions",
+  "twoWeeksName": "Two Weeks Strong",
+  "twoWeeksDescription": "Reach a 14-day streak",
+  "centurionName": "Centurion",
+  "centurionDescription": "Log 100 habit completions",
+  "unstoppableName": "Unstoppable",
+  "unstoppableDescription": "Reach a 30-day streak"
 }

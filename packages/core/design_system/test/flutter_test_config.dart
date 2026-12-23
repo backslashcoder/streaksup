@@ -1,19 +1,16 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Runs before every test file here. Goldens show the real fonts.
+/// Loads the real fonts: the layout depends on their metrics.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
-  for (final (family, file) in const [
-    ('Inter', 'Inter.ttf'),
-    ('PlusJakartaSans', 'PlusJakartaSans.ttf'),
-    ('PhosphorRegular', 'Phosphor-Regular.ttf'),
-    ('PhosphorFill', 'Phosphor-Fill.ttf'),
-  ]) {
+  for (final family in ['Inter', 'Manrope']) {
+    final bytes = File('assets/fonts/$family.ttf').readAsBytesSync();
     final loader = FontLoader('packages/design_system/$family')
-      ..addFont(rootBundle.load('packages/design_system/assets/fonts/$file'));
+      ..addFont(Future.value(ByteData.sublistView(bytes)));
     await loader.load();
   }
   await testMain();

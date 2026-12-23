@@ -1,7 +1,65 @@
 {
   "@@locale": "en",
-  "title": "Insights",
-  "@title": {
-    "description": "Title of the tab that shows progress over time"
+  "title": "Analytics",
+  "subtitle": "A clearer picture of how you’re showing up.",
+  "weeklyConsistency": "Weekly consistency",
+  "last7Days": "Last 7 days",
+  "monthlyConsistency": "Monthly consistency",
+  "last30Days": "Last 30 days",
+  "overallCompletion": "Overall completion",
+  "allScheduledDays": "All scheduled days",
+  "currentStreak": "Current streak",
+  "currentStreakCaption": "Days with at least one completion",
+  "longestStreak": "Longest streak",
+  "longestStreakCaption": "Your personal best",
+  "bestHabit": "Best performing habit",
+  "noActiveHabits": "No active habits yet",
+  "weeklyTrend": "Weekly trend",
+  "weeklyTrendCaption": "Select a bar to see that day’s activity.",
+  "heatmap": "Activity heatmap",
+  "heatmapCaption": "Completion density over the last 28 days.",
+  "days": "{count} days",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "heatmapDay": "{date}, {done} of {planned} complete",
+  "@heatmapDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "heatmapSummary": "{date} · {done}/{planned} completed",
+  "@heatmapSummary": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
   }
 }

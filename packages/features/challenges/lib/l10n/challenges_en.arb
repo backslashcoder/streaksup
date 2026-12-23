@@ -1,7 +1,42 @@
 {
   "@@locale": "en",
   "title": "Challenges",
-  "@title": {
-    "description": "Title of the screen that lists challenges"
-  }
+  "subtitle": "A little structure to help you build momentum.",
+  "tabActive": "Active",
+  "tabDiscover": "Discover",
+  "tabCompleted": "Completed",
+  "emptyActive": "No active challenges yet.",
+  "emptyDiscover": "No discover challenges yet.",
+  "emptyCompleted": "No completed challenges yet.",
+  "duration": "{days} days",
+  "@duration": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "join": "Join challenge",
+  "tryAgain": "Try again",
+  "joined": "Challenge joined.",
+  "progress": "{done} of {days} days complete",
+  "@progress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressLabel": "Progress",
+  "showUpName": "Show Up for 7",
+  "showUpDescription": "Complete at least one habit each day and build a little momentum.",
+  "mindfulName": "Mindful Mornings",
+  "mindfulDescription": "Start your day with a moment of intention and mindfulness.",
+  "energyName": "Everyday Energy",
+  "energyDescription": "Make movement a part of your day, one step at a time.",
+  "pageName": "Turn the Page",
+  "pageDescription": "Set aside time to learn or read something every day."
 }

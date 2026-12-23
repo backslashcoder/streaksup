@@ -97,11 +97,137 @@ abstract class ChallengesLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// Title of the screen that lists challenges
+  /// No description provided for @title.
   ///
   /// In en, this message translates to:
   /// **'Challenges'**
   String get title;
+
+  /// No description provided for @subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A little structure to help you build momentum.'**
+  String get subtitle;
+
+  /// No description provided for @tabActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get tabActive;
+
+  /// No description provided for @tabDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get tabDiscover;
+
+  /// No description provided for @tabCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get tabCompleted;
+
+  /// No description provided for @emptyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'No active challenges yet.'**
+  String get emptyActive;
+
+  /// No description provided for @emptyDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'No discover challenges yet.'**
+  String get emptyDiscover;
+
+  /// No description provided for @emptyCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed challenges yet.'**
+  String get emptyCompleted;
+
+  /// No description provided for @duration.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String duration(int days);
+
+  /// No description provided for @join.
+  ///
+  /// In en, this message translates to:
+  /// **'Join challenge'**
+  String get join;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @joined.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge joined.'**
+  String get joined;
+
+  /// No description provided for @progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {days} days complete'**
+  String progress(int done, int days);
+
+  /// No description provided for @progressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressLabel;
+
+  /// No description provided for @showUpName.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Up for 7'**
+  String get showUpName;
+
+  /// No description provided for @showUpDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete at least one habit each day and build a little momentum.'**
+  String get showUpDescription;
+
+  /// No description provided for @mindfulName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindful Mornings'**
+  String get mindfulName;
+
+  /// No description provided for @mindfulDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your day with a moment of intention and mindfulness.'**
+  String get mindfulDescription;
+
+  /// No description provided for @energyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday Energy'**
+  String get energyName;
+
+  /// No description provided for @energyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Make movement a part of your day, one step at a time.'**
+  String get energyDescription;
+
+  /// No description provided for @pageName.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the Page'**
+  String get pageName;
+
+  /// No description provided for @pageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside time to learn or read something every day.'**
+  String get pageDescription;
 }
 
 class _ChallengesLocalizationsDelegate

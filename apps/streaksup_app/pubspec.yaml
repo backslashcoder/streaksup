@@ -20,6 +20,8 @@ dependencies:
   flutter_bloc: ">=9.1.2 <9.1.3"
   flutter_localizations:
     sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
   # 18.x expects MaterialApp from package:material_ui (decision D18).
   go_router: ^17.5.0
   habits: ^0.1.0

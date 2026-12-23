@@ -1,98 +1,130 @@
+import 'package:achievements/achievements.dart';
 import 'package:analytics/analytics.dart';
+import 'package:auth/auth.dart';
+import 'package:challenges/challenges.dart';
 import 'package:design_system/design_system.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:habits/habits.dart';
-import 'package:streaksup_app/app/gallery/component_gallery_page.dart';
-import 'package:streaksup_app/app/launch/launch_controller.dart';
-import 'package:streaksup_app/app/router/launch_redirect.dart';
+import 'package:profile/profile.dart';
+import 'package:streaksup_app/app/localization.dart';
+import 'package:streaksup_app/app/overview/overview_page.dart';
 import 'package:streaksup_app/app/router/routes.dart';
 import 'package:streaksup_app/app/shell/app_shell.dart';
-import 'package:streaksup_app/app/shell/fade_through_tabs.dart';
-import 'package:streaksup_app/app/shell/onboarding/onboarding_page.dart';
-import 'package:streaksup_app/app/shell/placeholder_page.dart';
-import 'package:streaksup_app/app/shell/profile_placeholder_page.dart';
-import 'package:streaksup_app/app/shell/splash_page.dart';
+import 'package:streaksup_app/app/shell/new_habit_button.dart';
+import 'package:streaksup_app/app/shell/not_found_page.dart';
+import 'package:streaksup_app/app/shell/workspace_page.dart';
 import 'package:tracking/tracking.dart';
 
-/// Creates the router. Each tab keeps its own navigation stack.
-///
-/// The placeholders are replaced by the features' own pages, phase by phase.
-GoRouter createAppRouter(LaunchController launch) => GoRouter(
-  initialLocation: Routes.splash,
-  refreshListenable: launch,
-  redirect: (context, state) =>
-      launchRedirect(launch.stage, state.matchedLocation),
-  routes: [
-    GoRoute(
-      path: Routes.splash,
-      pageBuilder: (context, state) =>
-          _fadePage(context, state, const SplashPage()),
-    ),
-    GoRoute(
-      path: Routes.onboarding,
-      pageBuilder: (context, state) => _fadePage(
-        context,
-        state,
-        OnboardingPage(onDone: launch.completeOnboarding),
-      ),
-    ),
-    if (kDebugMode)
-      GoRoute(
-        path: Routes.gallery,
-        builder: (context, state) => const ComponentGalleryPage(),
-      ),
-    StatefulShellRoute(
-      pageBuilder: (context, state, shell) =>
-          _fadePage(context, state, AppShell(navigationShell: shell)),
-      navigatorContainerBuilder: (context, shell, children) =>
-          FadeThroughTabs(index: shell.currentIndex, children: children),
-      branches: [
-        _tab(
-          Routes.today,
-          (context) => PlaceholderPage(
-            title: TrackingLocalizations.of(context).title,
-            phase: 5,
-          ),
-        ),
-        _tab(
-          Routes.habits,
-          (context) => PlaceholderPage(
-            title: HabitsLocalizations.of(context).title,
-            phase: 4,
-          ),
-        ),
-        _tab(
-          Routes.insights,
-          (context) => PlaceholderPage(
-            title: AnalyticsLocalizations.of(context).title,
-            phase: 6,
-          ),
-        ),
-        _tab(Routes.profile, (context) => const ProfilePlaceholderPage()),
-      ],
-    ),
-  ],
-);
-
-StatefulShellBranch _tab(String path, WidgetBuilder builder) =>
-    StatefulShellBranch(
+/// Creates the router. [initialLocation] is for tests; a browser starts at
+/// the address in its address bar.
+GoRouter createAppRouter({String initialLocation = Routes.overview}) =>
+    GoRouter(
+      initialLocation: initialLocation,
+      errorBuilder: (context, state) => const NotFoundPage(),
       routes: [
-        GoRoute(path: path, builder: (context, state) => builder(context)),
+        ShellRoute(
+          builder: (context, state, child) =>
+              AppShell(location: state.uri.path, child: child),
+          routes: [
+            _page(
+              Routes.overview,
+              (l10n) => l10n.overview,
+              (context, state) => const OverviewPage(),
+            ),
+            _page(
+              Routes.habits,
+              (l10n) => l10n.myHabits,
+              (context, state) => HabitsPage(
+                newHabitButton: const NewHabitButton(),
+                onOpenHabit: context.openHabit,
+              ),
+            ),
+            _page(
+              '${Routes.habits}/:id',
+              (l10n) => l10n.habitDetails,
+              (context, state) => HabitDetailPage(
+                habitId: HabitId(state.pathParameters['id']!),
+                onBack: () => context.go(Routes.habits),
+                onOpenHabit: context.openHabit,
+              ),
+            ),
+            _page(
+              Routes.calendar,
+              (l10n) => l10n.calendar,
+              (context, state) => CalendarPage(onOpenHabit: context.openHabit),
+            ),
+            _page(
+              Routes.analytics,
+              (l10n) => l10n.analytics,
+              (context, state) => const AnalyticsPage(),
+            ),
+            _page(
+              Routes.challenges,
+              (l10n) => l10n.challenges,
+              (context, state) => const ChallengesPage(),
+            ),
+            _page(
+              Routes.achievements,
+              (l10n) => l10n.achievements,
+              (context, state) => const AchievementsPage(),
+            ),
+            _page(
+              Routes.settings,
+              (l10n) => l10n.settings,
+              (context, state) => SettingsPage(
+                onOpenChallenges: () => context.go(Routes.challenges),
+                onOpenAchievements: () => context.go(Routes.achievements),
+                onSignIn: () =>
+                    context.go(Routes.authMode(AuthMode.signIn.path)),
+              ),
+            ),
+          ],
+        ),
+        GoRoute(
+          path: Routes.auth,
+          redirect: (context, state) =>
+              _authMode(state) == null ? Routes.overview : null,
+          pageBuilder: (context, state) => NoTransitionPage(
+            key: state.pageKey,
+            child: AuthPage(
+              mode: _authMode(state)!,
+              onModeChanged: (mode) => context.go(Routes.authMode(mode.path)),
+              onBack: () => context.go(Routes.overview),
+              onEnter: (name) {
+                if (name != null) context.read<ProfileCubit>().rename(name);
+                context.go(Routes.overview);
+                showToast(context, context.l10n.welcome);
+              },
+            ),
+          ),
+        ),
       ],
     );
 
-/// For the steps of the launch, which replace each other. Pages that are
-/// pushed use the platform's own transition instead.
-Page<void> _fadePage(BuildContext context, GoRouterState state, Widget child) {
-  final duration = context.motion.crossfade;
-  return CustomTransitionPage(
-    key: state.pageKey,
-    transitionDuration: duration,
-    reverseTransitionDuration: duration,
-    transitionsBuilder: (context, animation, _, child) =>
-        FadeTransition(opacity: animation, child: child),
-    child: child,
-  );
+AuthMode? _authMode(GoRouterState state) => AuthMode.values
+    .where((mode) => mode.path == state.pathParameters['mode'])
+    .firstOrNull;
+
+GoRoute _page(
+  String path,
+  String Function(AppLocalizations l10n) title,
+  GoRouterWidgetBuilder builder,
+) => GoRoute(
+  path: path,
+  pageBuilder: (context, state) => NoTransitionPage(
+    // A new address is a new page, scrolled to the top.
+    key: ValueKey(state.uri.path),
+    child: Builder(
+      builder: (context) => WorkspacePage(
+        title: title(context.l10n),
+        child: builder(context, state),
+      ),
+    ),
+  ),
+);
+
+extension HabitNavigation on BuildContext {
+  void openHabit(Habit habit) => go(Routes.habit(habit.id.value));
 }

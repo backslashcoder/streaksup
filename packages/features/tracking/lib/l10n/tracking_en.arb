@@ -1,7 +1,163 @@
 {
   "@@locale": "en",
-  "title": "Today",
-  "@title": {
-    "description": "Title of the home tab, which shows what is due today"
-  }
+  "title": "Calendar",
+  "habitsTitle": "My Habits",
+  "habitsSubtitle": "Make room for the routines that matter.",
+  "routinesTitle": "Your routines",
+  "routinesCount": "{active} active · {archived} archived",
+  "@routinesCount": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "archived": {
+        "type": "int"
+      }
+    }
+  },
+  "filterActive": "Active",
+  "filterArchived": "Archived",
+  "searchHabits": "Search habits",
+  "allCategories": "All categories",
+  "filterByCategory": "Filter by category",
+  "completion30Days": "{percent}% completion (30 days)",
+  "@completion30Days": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "dayStreak": "{days}-day streak",
+  "@dayStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "restore": "Restore",
+  "restoreHabit": "Restore habit",
+  "archiveHabit": "Archive habit",
+  "editHabit": "Edit habit",
+  "habitRestored": "Habit restored.",
+  "habitArchived": "Habit archived.",
+  "noMatches": "No habits match this view.",
+  "noneScheduled": "No habits scheduled here.",
+  "completeHabit": "Complete {name}",
+  "@completeHabit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "undoHabit": "Undo {name}",
+  "@undoHabit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "openHabit": "Open {name}",
+  "@openHabit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "completed": "Habit completed. Nice work!",
+  "undone": "Completion undone.",
+  "currentStreak": "Current streak",
+  "longestStreak": "Longest streak",
+  "personalBest": "Personal best",
+  "completion": "Completion",
+  "last30Days": "Last 30 days",
+  "days": "{count} days",
+  "@days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarSubtitle": "See what you’ve done and what’s coming up.",
+  "habitCalendar": "Habit calendar",
+  "completionHistory": "Completion history",
+  "weeklyProgress": "Weekly progress",
+  "dayProgress": "{done} of {planned} scheduled habits complete",
+  "@dayProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "stateComplete": "Complete",
+  "stateInProgress": "In progress",
+  "stateMissed": "Missed",
+  "stateScheduled": "Scheduled",
+  "stateNone": "No habits",
+  "dayLabel": "{date}: {state}",
+  "@dayLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "barLabel": "{date}: {done} of {planned} completed",
+  "@barLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "habitCompletion": "Habit completion",
+  "barSummary": "{day} · {done}/{planned} done",
+  "@barSummary": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "planned": {
+        "type": "int"
+      }
+    }
+  },
+  "chartPeriod": "Weekly chart period",
+  "periodLast": "Last 7 days",
+  "periodPrevious": "Previous 7 days",
+  "periodEarlier": "14 days earlier",
+  "remindersOff": "Reminders are turned off.",
+  "remindersEmpty": "Nothing else on your schedule today.",
+  "habitNotFound": "This habit no longer exists."
 }

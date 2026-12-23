@@ -1,7 +1,28 @@
 {
   "@@locale": "en",
   "title": "Sign in",
-  "@title": {
-    "description": "Title of the sign-in screen"
-  }
+  "signIn": "Sign in",
+  "signUp": "Sign up",
+  "forgotPassword": "Forgot password",
+  "resetPassword": "Reset password",
+  "headline": "Small habits.\nBigger days.",
+  "pitch": "Build routines that feel good today, and make a difference tomorrow.",
+  "motto": "A little better, one day at a time.",
+  "back": "Back to StreaksUp",
+  "previewNote": "Preview the account experience. No account is created or changed.",
+  "fullName": "Full name",
+  "email": "Email",
+  "emailPlaceholder": "you@example.com",
+  "password": "Password",
+  "newPassword": "New password",
+  "passwordPlaceholder": "At least 8 characters",
+  "continueToReset": "Continue to reset",
+  "createAccount": "Create an account",
+  "forgotPasswordLink": "Forgot password?",
+  "backToSignIn": "Back to sign in",
+  "resetOpened": "This demo opens the reset form directly. No email was sent.",
+  "resetDone": "Reset flow complete. No account credentials were changed.",
+  "nameRequired": "Enter your name.",
+  "emailInvalid": "Enter a valid email address.",
+  "passwordShort": "Use at least 8 characters."
 }

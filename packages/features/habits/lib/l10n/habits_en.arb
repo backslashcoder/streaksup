@@ -1,7 +1,60 @@
 {
   "@@locale": "en",
-  "title": "Habits",
-  "@title": {
-    "description": "Title of the tab that lists the habits"
-  }
+  "title": "My Habits",
+  "categoryMindfulness": "Mindfulness",
+  "categoryLearning": "Learning",
+  "categoryHealth": "Health",
+  "categoryMovement": "Movement",
+  "categoryPersonal": "Personal",
+  "createHabit": "Create a habit",
+  "editHabit": "Edit habit",
+  "editorSubtitle": "Start small and make it yours.",
+  "closeEditor": "Close habit editor",
+  "nameLabel": "Habit name",
+  "namePlaceholder": "e.g. Read 10 pages",
+  "descriptionLabel": "Description",
+  "descriptionPlaceholder": "What would you like to do?",
+  "categoryLabel": "Category",
+  "frequencyLabel": "Frequency",
+  "frequencyDaily": "Daily",
+  "frequencyWeekdays": "Weekdays",
+  "frequencyCustom": "Custom",
+  "repeatOn": "Repeat on",
+  "startDateLabel": "Start date",
+  "reminderLabel": "Reminder (optional)",
+  "clearReminder": "Clear reminder",
+  "iconLabel": "Icon",
+  "colorLabel": "Color",
+  "iconOption": "{icon} icon",
+  "@iconOption": {
+    "placeholders": {
+      "icon": {
+        "type": "String"
+      }
+    }
+  },
+  "colorOption": "{color} color",
+  "@colorOption": {
+    "placeholders": {
+      "color": {
+        "type": "String"
+      }
+    }
+  },
+  "iconSun": "Sun",
+  "iconBook": "Book",
+  "iconDrop": "Drop",
+  "iconWalk": "Walk",
+  "iconMoon": "Moon",
+  "iconTarget": "Target",
+  "iconSpark": "Spark",
+  "toneViolet": "Violet",
+  "toneMint": "Mint",
+  "toneCoral": "Coral",
+  "toneBlue": "Blue",
+  "toneGold": "Gold",
+  "cancel": "Cancel",
+  "saveHabit": "Save habit",
+  "habitAdded": "New habit added.",
+  "habitUpdated": "Habit updated."
 }

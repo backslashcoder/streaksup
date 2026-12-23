@@ -20,8 +20,8 @@ final class ProfileModule {
   }
 
   static ThemePreference _fallBack(AppLogger logger, Failure failure) {
-    logger.error('Using the system theme', error: failure);
-    return ThemePreference.system;
+    logger.error('Using the light theme', error: failure);
+    return ThemePreference.light;
   }
 
   final PreferencesRepository _preferences;

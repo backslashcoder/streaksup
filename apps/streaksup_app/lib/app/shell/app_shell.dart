@@ -1,51 +1,48 @@
-import 'package:analytics/analytics.dart';
 import 'package:design_system/design_system.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:habits/habits.dart';
-import 'package:profile/profile.dart';
-import 'package:tracking/tracking.dart';
+import 'package:streaksup_app/app/shell/bottom_bar.dart';
+import 'package:streaksup_app/app/shell/destinations.dart';
+import 'package:streaksup_app/app/shell/sidebar.dart';
 
-/// The frame around the four tabs.
+/// The navigation around every page: a sidebar, an icon rail on a tablet, or
+/// a bottom bar on a phone.
 class AppShell extends StatelessWidget {
-  const new({required this.navigationShell, super.key});
+  const new({required this.location, required this.child, super.key});
 
-  final StatefulNavigationShell navigationShell;
+  final String location;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: navigationShell,
-      bottomNavigationBar: AppBottomNavigation(
-        selectedIndex: navigationShell.currentIndex,
-        // Tapping the current tab returns to its first page.
-        onSelected: (index) => navigationShell.goBranch(
-          index,
-          initialLocation: index == navigationShell.currentIndex,
-        ),
-        items: [
-          AppNavigationItem(
-            icon: AppIcons.today,
-            selectedIcon: AppIcons.todayFill,
-            label: TrackingLocalizations.of(context).title,
-          ),
-          AppNavigationItem(
-            icon: AppIcons.habits,
-            selectedIcon: AppIcons.habitsFill,
-            label: HabitsLocalizations.of(context).title,
-          ),
-          AppNavigationItem(
-            icon: AppIcons.insights,
-            selectedIcon: AppIcons.insightsFill,
-            label: AnalyticsLocalizations.of(context).title,
-          ),
-          AppNavigationItem(
-            icon: AppIcons.profile,
-            selectedIcon: AppIcons.profileFill,
-            label: ProfileLocalizations.of(context).title,
-          ),
-        ],
-      ),
+    final current = Destination.of(location);
+    final colors = context.colors;
+    // The route's barrier hides everything before it from screen readers.
+    // The container keeps that inside the page.
+    final page = Semantics(
+      container: true,
+      explicitChildNodes: true,
+      child: child,
+    );
+    return Material(
+      color: colors.paper,
+      textStyle: AppTypography.body.copyWith(color: colors.ink),
+      child: context.isAtLeast(Breakpoint.md)
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Sidebar(current: current),
+                Expanded(child: page),
+              ],
+            )
+          : Stack(
+              children: [
+                page,
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: BottomBar(current: current),
+                ),
+              ],
+            ),
     );
   }
 }

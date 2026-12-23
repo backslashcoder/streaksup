@@ -248,6 +248,6 @@ perfection". It is a single domain constant,
 | `EmailAddress` | trimmed, lowercase, basic RFC-lite regex |
 | `Password` | ≥ 8 chars, at least 1 letter and 1 digit (sign-up only; sign-in accepts any non-empty value) |
 | `AuthUser` | `id: UserId, email, displayName?, avatarUrl?` |
-| `AuthStatus` | `unknown` (splash) · `authenticated(user)` · `unauthenticated` · `passwordRecovery` |
+| `AuthStatus` | `unknown` · `authenticated(user)` · `unauthenticated` · `passwordRecovery` |
 | `Profile` | `displayName? (1–40), avatarUrl?, timezone, weekStart: Weekday` |
 | `ThemePreference` | `system` · `light` · `dark` (stored locally) |

@@ -97,35 +97,161 @@ abstract class ProfileLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// Title of the profile tab
+  /// No description provided for @title.
   ///
   /// In en, this message translates to:
-  /// **'Profile'**
+  /// **'Profile & Settings'**
   String get title;
 
-  /// Heading above the choice of system, light or dark theme
+  /// No description provided for @subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make StreaksUp feel like yours.'**
+  String get subtitle;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalize how you appear in this demo.'**
+  String get profileCaption;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @saveProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save profile'**
+  String get saveProfile;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated for this session.'**
+  String get profileSaved;
+
+  /// No description provided for @profileInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name and a valid email address.'**
+  String get profileInvalid;
+
+  /// No description provided for @preferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get preferences;
+
+  /// No description provided for @preferencesCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your look and reminder settings.'**
+  String get preferencesCaption;
+
+  /// No description provided for @appearance.
   ///
   /// In en, this message translates to:
   /// **'Appearance'**
   String get appearance;
 
-  /// Theme option that follows the device setting
-  ///
-  /// In en, this message translates to:
-  /// **'System'**
-  String get themeSystem;
-
-  /// Theme option that is always light
+  /// No description provided for @themeLight.
   ///
   /// In en, this message translates to:
   /// **'Light'**
   String get themeLight;
 
-  /// Theme option that is always dark
+  /// No description provided for @themeDark.
   ///
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeDark;
+
+  /// No description provided for @inAppReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'In-app reminders'**
+  String get inAppReminders;
+
+  /// No description provided for @inAppRemindersCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Show upcoming habit times here. No push or email is sent.'**
+  String get inAppRemindersCaption;
+
+  /// No description provided for @explore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore StreaksUp'**
+  String get explore;
+
+  /// No description provided for @exploreCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'See your goals and milestones.'**
+  String get exploreCaption;
+
+  /// No description provided for @challenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenges'**
+  String get challenges;
+
+  /// No description provided for @achievements.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get achievements;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & privacy'**
+  String get account;
+
+  /// No description provided for @accountCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'This prototype doesn’t store data after a reload.'**
+  String get accountCaption;
+
+  /// No description provided for @privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and demo data'**
+  String get privacy;
+
+  /// No description provided for @privacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes stay in this browser tab until it reloads. Sign-in and password forms are previews and do not send credentials.'**
+  String get privacyBody;
+
+  /// No description provided for @previewSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview sign in'**
+  String get previewSignIn;
+
+  /// No description provided for @logOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out of demo'**
+  String get logOut;
 }
 
 class _ProfileLocalizationsDelegate

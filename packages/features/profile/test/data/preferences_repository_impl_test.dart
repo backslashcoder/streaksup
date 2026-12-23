@@ -29,7 +29,7 @@ void main() {
       when(() => preferences.getString(any())).thenAnswer((_) async => saved);
       expect(
         await repository.loadThemePreference(),
-        const Success(ThemePreference.system),
+        const Success(ThemePreference.light),
       );
     }
   });

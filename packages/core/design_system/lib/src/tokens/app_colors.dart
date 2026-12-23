@@ -1,262 +1,155 @@
 import 'package:flutter/material.dart';
 
-/// Semantic colour tokens. See `docs/design_system.md` §2.
-///
-/// Colour literals live only here and in `habit_color.dart`. The light and
-/// dark sets are designed separately; neither is derived from the other.
+/// The colours that change with the theme. The names are those of the design
+/// reference. See `docs/design_system.md`.
 @immutable
 final class AppColors extends ThemeExtension<AppColors> {
   const new({
-    required this.primary,
-    required this.onPrimary,
-    required this.primaryVivid,
-    required this.primaryContainer,
-    required this.onPrimaryContainer,
-    required this.secondary,
-    required this.onSecondary,
+    required this.paper,
+    required this.panel,
+    required this.ink,
+    required this.muted,
+    required this.line,
+    required this.soft,
     required this.accent,
-    required this.onAccent,
-    required this.success,
-    required this.warning,
-    required this.warningFill,
-    required this.error,
-    required this.onError,
-    required this.background,
-    required this.surface,
-    required this.surfaceElevated,
-    required this.surfaceSunken,
-    required this.textPrimary,
-    required this.textSecondary,
-    required this.textDisabled,
-    required this.border,
-    required this.divider,
-    required this.progressTrack,
-    required this.progressFill,
-    required this.bronze,
-    required this.silver,
-    required this.shadow,
-    required this.highlight,
   });
 
   static const light = AppColors(
-    primary: Color(0xFFC9471F),
-    onPrimary: Color(0xFFFFFFFF),
-    primaryVivid: Color(0xFFE0532B),
-    primaryContainer: Color(0xFFFDE6DC),
-    onPrimaryContainer: Color(0xFF6B2410),
-    secondary: Color(0xFF3B3DA8),
-    onSecondary: Color(0xFFFFFFFF),
-    accent: Color(0xFFE9A21F),
-    onAccent: Color(0xFF1B1C26),
-    success: Color(0xFF17795A),
-    warning: Color(0xFF93600F),
-    warningFill: Color(0xFFF2B84B),
-    error: Color(0xFFC93636),
-    onError: Color(0xFFFFFFFF),
-    background: Color(0xFFFAF8F5),
-    surface: Color(0xFFFFFFFF),
-    surfaceElevated: Color(0xFFFFFFFF),
-    surfaceSunken: Color(0xFFF3F0EB),
-    textPrimary: Color(0xFF1B1C26),
-    textSecondary: Color(0xFF5E6070),
-    textDisabled: Color(0xFF8E90A0),
-    border: Color(0xFFE6E2DC),
-    divider: Color(0xFFEFECE7),
-    progressTrack: Color(0xFFEFEAE4),
-    progressFill: Color(0xFFE0532B),
-    bronze: Color(0xFFC98252),
-    silver: Color(0xFF7A8499),
-    shadow: Color(0xFF1B1C26),
-    highlight: Color(0x00FFFFFF),
+    paper: Color(0xFFF8F7FB),
+    panel: Color(0xFFFFFFFF),
+    ink: Color(0xFF221B34),
+    muted: Color(0xFF665E76),
+    line: Color(0xFFEBE8F0),
+    soft: Color(0xFFF0EBFB),
+    accent: Color(0xFF623BBB),
   );
 
   static const dark = AppColors(
-    primary: Color(0xFFFF8A5C),
-    onPrimary: Color(0xFF2A0E04),
-    primaryVivid: Color(0xFFFF7A47),
-    primaryContainer: Color(0xFF3A1E14),
-    onPrimaryContainer: Color(0xFFFFD3C2),
-    secondary: Color(0xFFA9ABFF),
-    onSecondary: Color(0xFF14151C),
-    accent: Color(0xFFF2B84B),
-    onAccent: Color(0xFF1B1C26),
-    success: Color(0xFF4FD1A0),
-    warning: Color(0xFFF2B84B),
-    warningFill: Color(0xFFF2B84B),
-    error: Color(0xFFFF7A7A),
-    onError: Color(0xFF2A0E04),
-    background: Color(0xFF0F1016),
-    surface: Color(0xFF171922),
-    surfaceElevated: Color(0xFF1F2230),
-    surfaceSunken: Color(0xFF12131A),
-    textPrimary: Color(0xFFF2F1EE),
-    textSecondary: Color(0xFFA6A8B6),
-    textDisabled: Color(0xFF5A5D6E),
-    border: Color(0xFF2A2D3B),
-    divider: Color(0xFF232633),
-    progressTrack: Color(0xFF262938),
-    progressFill: Color(0xFFFF7A47),
-    bronze: Color(0xFFD08A5B),
-    silver: Color(0xFFA9B2C6),
-    shadow: Color(0x00000000),
-    highlight: Color(0x0FFFFFFF),
+    paper: Color(0xFF171320),
+    panel: Color(0xFF221C2E),
+    ink: Color(0xFFF5EFFF),
+    muted: Color(0xFFC0B4D0),
+    line: Color(0xFF3B314B),
+    soft: Color(0xFF342647),
+    accent: Color(0xFFCCB4FF),
   );
 
-  final Color primary;
-  final Color onPrimary;
+  /// The page behind the panels.
+  final Color paper;
 
-  /// Rings, progress and illustrations. Not for text: its contrast is too low.
-  final Color primaryVivid;
-  final Color primaryContainer;
-  final Color onPrimaryContainer;
-  final Color secondary;
-  final Color onSecondary;
+  /// Cards, the sidebar, the header and form controls.
+  final Color panel;
+
+  final Color ink;
+  final Color muted;
+  final Color line;
+
+  /// Selected and hovered items, and empty tracks.
+  final Color soft;
+
   final Color accent;
-  final Color onAccent;
-  final Color success;
-
-  /// Warning text and icons.
-  final Color warning;
-
-  /// Warning backgrounds.
-  final Color warningFill;
-  final Color error;
-  final Color onError;
-  final Color background;
-  final Color surface;
-  final Color surfaceElevated;
-  final Color surfaceSunken;
-  final Color textPrimary;
-  final Color textSecondary;
-
-  /// Exempt from the contrast rules, so never use it for information.
-  final Color textDisabled;
-  final Color border;
-  final Color divider;
-  final Color progressTrack;
-  final Color progressFill;
-
-  /// Achievement tiers. Gold is [accent].
-  final Color bronze;
-  final Color silver;
-
-  /// The tint of elevation shadows. Transparent in the dark theme, which
-  /// shows elevation with lighter surfaces and a [highlight] border.
-  final Color shadow;
-  final Color highlight;
-
-  /// Ember to saffron. Only for streak milestones and level badges.
-  LinearGradient get milestoneGradient => LinearGradient(
-    // Starts a little past ember, so that [onAccent] text stays readable.
-    colors: [Color.lerp(primaryVivid, accent, 0.25)!, accent],
-  );
 
   @override
   AppColors copyWith({
-    Color? primary,
-    Color? onPrimary,
-    Color? primaryVivid,
-    Color? primaryContainer,
-    Color? onPrimaryContainer,
-    Color? secondary,
-    Color? onSecondary,
+    Color? paper,
+    Color? panel,
+    Color? ink,
+    Color? muted,
+    Color? line,
+    Color? soft,
     Color? accent,
-    Color? onAccent,
-    Color? success,
-    Color? warning,
-    Color? warningFill,
-    Color? error,
-    Color? onError,
-    Color? background,
-    Color? surface,
-    Color? surfaceElevated,
-    Color? surfaceSunken,
-    Color? textPrimary,
-    Color? textSecondary,
-    Color? textDisabled,
-    Color? border,
-    Color? divider,
-    Color? progressTrack,
-    Color? progressFill,
-    Color? bronze,
-    Color? silver,
-    Color? shadow,
-    Color? highlight,
-  }) {
-    return AppColors(
-      primary: primary ?? this.primary,
-      onPrimary: onPrimary ?? this.onPrimary,
-      primaryVivid: primaryVivid ?? this.primaryVivid,
-      primaryContainer: primaryContainer ?? this.primaryContainer,
-      onPrimaryContainer: onPrimaryContainer ?? this.onPrimaryContainer,
-      secondary: secondary ?? this.secondary,
-      onSecondary: onSecondary ?? this.onSecondary,
-      accent: accent ?? this.accent,
-      onAccent: onAccent ?? this.onAccent,
-      success: success ?? this.success,
-      warning: warning ?? this.warning,
-      warningFill: warningFill ?? this.warningFill,
-      error: error ?? this.error,
-      onError: onError ?? this.onError,
-      background: background ?? this.background,
-      surface: surface ?? this.surface,
-      surfaceElevated: surfaceElevated ?? this.surfaceElevated,
-      surfaceSunken: surfaceSunken ?? this.surfaceSunken,
-      textPrimary: textPrimary ?? this.textPrimary,
-      textSecondary: textSecondary ?? this.textSecondary,
-      textDisabled: textDisabled ?? this.textDisabled,
-      border: border ?? this.border,
-      divider: divider ?? this.divider,
-      progressTrack: progressTrack ?? this.progressTrack,
-      progressFill: progressFill ?? this.progressFill,
-      bronze: bronze ?? this.bronze,
-      silver: silver ?? this.silver,
-      shadow: shadow ?? this.shadow,
-      highlight: highlight ?? this.highlight,
-    );
-  }
+  }) => AppColors(
+    paper: paper ?? this.paper,
+    panel: panel ?? this.panel,
+    ink: ink ?? this.ink,
+    muted: muted ?? this.muted,
+    line: line ?? this.line,
+    soft: soft ?? this.soft,
+    accent: accent ?? this.accent,
+  );
 
   @override
   AppColors lerp(AppColors? other, double t) {
     if (other == null) return this;
     return AppColors(
-      primary: Color.lerp(primary, other.primary, t)!,
-      onPrimary: Color.lerp(onPrimary, other.onPrimary, t)!,
-      primaryVivid: Color.lerp(primaryVivid, other.primaryVivid, t)!,
-      primaryContainer: Color.lerp(
-        primaryContainer,
-        other.primaryContainer,
-        t,
-      )!,
-      onPrimaryContainer: Color.lerp(
-        onPrimaryContainer,
-        other.onPrimaryContainer,
-        t,
-      )!,
-      secondary: Color.lerp(secondary, other.secondary, t)!,
-      onSecondary: Color.lerp(onSecondary, other.onSecondary, t)!,
+      paper: Color.lerp(paper, other.paper, t)!,
+      panel: Color.lerp(panel, other.panel, t)!,
+      ink: Color.lerp(ink, other.ink, t)!,
+      muted: Color.lerp(muted, other.muted, t)!,
+      line: Color.lerp(line, other.line, t)!,
+      soft: Color.lerp(soft, other.soft, t)!,
       accent: Color.lerp(accent, other.accent, t)!,
-      onAccent: Color.lerp(onAccent, other.onAccent, t)!,
-      success: Color.lerp(success, other.success, t)!,
-      warning: Color.lerp(warning, other.warning, t)!,
-      warningFill: Color.lerp(warningFill, other.warningFill, t)!,
-      error: Color.lerp(error, other.error, t)!,
-      onError: Color.lerp(onError, other.onError, t)!,
-      background: Color.lerp(background, other.background, t)!,
-      surface: Color.lerp(surface, other.surface, t)!,
-      surfaceElevated: Color.lerp(surfaceElevated, other.surfaceElevated, t)!,
-      surfaceSunken: Color.lerp(surfaceSunken, other.surfaceSunken, t)!,
-      textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
-      textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
-      textDisabled: Color.lerp(textDisabled, other.textDisabled, t)!,
-      border: Color.lerp(border, other.border, t)!,
-      divider: Color.lerp(divider, other.divider, t)!,
-      progressTrack: Color.lerp(progressTrack, other.progressTrack, t)!,
-      progressFill: Color.lerp(progressFill, other.progressFill, t)!,
-      bronze: Color.lerp(bronze, other.bronze, t)!,
-      silver: Color.lerp(silver, other.silver, t)!,
-      shadow: Color.lerp(shadow, other.shadow, t)!,
-      highlight: Color.lerp(highlight, other.highlight, t)!,
     );
   }
+}
+
+/// The colours that are the same in both themes.
+abstract final class AppPalette {
+  static const brand = Color(0xFF6037B6);
+  static const brandHover = Color(0xFF512A9C);
+  static const brandShadow = Color(0x346037B6);
+  static const flame = Color(0xFFFFD1BC);
+  static const onBrand = Color(0xFFFFFFFF);
+
+  static const danger = Color(0xFFB64F3C);
+  static const notification = Color(0xFFE47B67);
+  static const dateDot = Color(0xFFD67965);
+
+  static const avatar = Color(0xFFEEE4FC);
+  static const avatarBorder = Color(0xFFE6D8FA);
+  static const onAvatar = Color(0xFF5E3899);
+
+  static const check = Color(0xFF7046C7);
+  static const checkBorder = Color(0xFF9A8CAA);
+  static const checkbox = Color(0xFF6539B2);
+
+  static const meter = Color(0xFF9065E6);
+  static const bar = Color(0xFFC8B0F4);
+  static const barHover = Color(0xFFA47BE7);
+  static const barSelected = Color(0xFF7950CE);
+
+  static const heatLow = Color(0xFFDFCFFB);
+  static const onHeatLow = Color(0xFF41246F);
+  static const heatMedium = Color(0xFFB997EB);
+  static const onHeatMedium = Color(0xFF281144);
+  static const heatHigh = Color(0xFF6539B2);
+
+  static const complete = Color(0xFF309676);
+  static const inProgress = Color(0xFF9065E6);
+  static const missed = Color(0xFFD47666);
+  static const scheduled = Color(0xFFA397B4);
+
+  static const heroStart = Color(0xFF392475);
+  static const heroMiddle = Color(0xFF522D99);
+  static const heroEnd = Color(0xFF7144BD);
+  static const heroText = Color(0xFFF2E5FF);
+  static const heroCaption = Color(0xFFF0DDFF);
+  static const heroOrbit = Color(0x30E7CCFF);
+  static const heroStar = Color(0xFFE7CAFF);
+  static const ring = Color(0xFFE0BCFF);
+  static const ringTrack = Color(0x35FFFFFF);
+
+  static const levelBanner = Color(0xFF422679);
+  static const onLevelBanner = Color(0xFFF1E1FF);
+
+  static const authPanel = Color(0xFF42247B);
+  static const authTile = Color(0xFF754BB6);
+  static const authFlame = Color(0xFFFFD0BB);
+  static const authText = Color(0xFFF0DFFF);
+
+  static const scrim = Color(0x881A102B);
+}
+
+/// The five pastel pairs of the icon tiles.
+enum AppTone {
+  violet(Color(0xFFEEE7FF), Color(0xFF6039AF)),
+  mint(Color(0xFFE2F5ED), Color(0xFF236B54)),
+  coral(Color(0xFFFFEBE5), Color(0xFFA84131)),
+  blue(Color(0xFFE7EFFF), Color(0xFF345B9B)),
+  gold(Color(0xFFFFF2D9), Color(0xFF865B1C));
+
+  new(this.background, this.foreground);
+
+  final Color background;
+  final Color foreground;
 }

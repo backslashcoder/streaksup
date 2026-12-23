@@ -2,12 +2,13 @@
 
 > Small habits. Bigger days.
 
-A habit tracker built with Flutter and Supabase. It has schedule-aware
+A responsive web app for habit tracking, built with Flutter and Supabase. It has schedule-aware
 streaks, meaningful progress visuals and light gamification.
 
-**Status:** Phase 2 (design system and app shell) is complete. The app has its
-components, both themes, splash, onboarding and navigation; the four tabs are
-still placeholders. Phase 3 adds accounts.
+**Status:** Phase 2 is complete. Every screen of the design works, from phone
+to desktop width, in a light and a dark theme. The habits are **demo data in
+memory** and reset when the page reloads; only the theme is saved. Phase 3
+adds accounts, and Phases 4 to 7 put Supabase behind each feature.
 
 ## Repository layout
 
@@ -28,10 +29,20 @@ You need Flutter 3.47.6, Docker, and the Supabase CLI
 1. `flutter pub get`
 2. `supabase start`
 3. Copy `env/example.json` to `env/local.json` and paste in the publishable
-   key from `supabase status`. `10.0.2.2` is how the Android emulator reaches
-   your computer; use your computer's network address for a real phone.
+   key from `supabase status`.
 4. From `apps/streaksup_app`:
-   `flutter run --dart-define-from-file=../../env/local.json`
+   `flutter run -d chrome --dart-define-from-file=../../env/local.json`
+
+## Building for the web
+
+From `apps/streaksup_app`:
+
+```
+flutter build web --release --no-web-resources-cdn --dart-define-from-file=../../env/local.json
+```
+
+The result is in `build/web`. Pages have real addresses such as `/habits`, so
+the web server must answer unknown paths with `index.html`.
 
 ## Checks
 

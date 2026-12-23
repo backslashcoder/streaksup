@@ -66,7 +66,8 @@ reminders, offline queueing.
 - Quantity habits ("drink 8 glasses"). The first release has yes/no habits
   only; the schema leaves room to add quantities later (see `database.md` §7)
 - A full offline sync engine
-- Web or desktop as primary targets (mobile first: Android and iOS)
+- Native app stores as the first target. StreaksUp is a responsive web app;
+  Android and iOS builds stay possible
 
 ## 7. Success signals
 

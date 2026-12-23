@@ -94,11 +94,263 @@ abstract class HabitsLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// Title of the tab that lists the habits
+  /// No description provided for @title.
   ///
   /// In en, this message translates to:
-  /// **'Habits'**
+  /// **'My Habits'**
   String get title;
+
+  /// No description provided for @categoryMindfulness.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindfulness'**
+  String get categoryMindfulness;
+
+  /// No description provided for @categoryLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get categoryLearning;
+
+  /// No description provided for @categoryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get categoryHealth;
+
+  /// No description provided for @categoryMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement'**
+  String get categoryMovement;
+
+  /// No description provided for @categoryPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get categoryPersonal;
+
+  /// No description provided for @createHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a habit'**
+  String get createHabit;
+
+  /// No description provided for @editHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit habit'**
+  String get editHabit;
+
+  /// No description provided for @editorSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start small and make it yours.'**
+  String get editorSubtitle;
+
+  /// No description provided for @closeEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Close habit editor'**
+  String get closeEditor;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit name'**
+  String get nameLabel;
+
+  /// No description provided for @namePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Read 10 pages'**
+  String get namePlaceholder;
+
+  /// No description provided for @descriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get descriptionLabel;
+
+  /// No description provided for @descriptionPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to do?'**
+  String get descriptionPlaceholder;
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryLabel;
+
+  /// No description provided for @frequencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get frequencyLabel;
+
+  /// No description provided for @frequencyDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get frequencyDaily;
+
+  /// No description provided for @frequencyWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays'**
+  String get frequencyWeekdays;
+
+  /// No description provided for @frequencyCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get frequencyCustom;
+
+  /// No description provided for @repeatOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat on'**
+  String get repeatOn;
+
+  /// No description provided for @startDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get startDateLabel;
+
+  /// No description provided for @reminderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder (optional)'**
+  String get reminderLabel;
+
+  /// No description provided for @clearReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear reminder'**
+  String get clearReminder;
+
+  /// No description provided for @iconLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get iconLabel;
+
+  /// No description provided for @colorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get colorLabel;
+
+  /// No description provided for @iconOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{icon} icon'**
+  String iconOption(String icon);
+
+  /// No description provided for @colorOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{color} color'**
+  String colorOption(String color);
+
+  /// No description provided for @iconSun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get iconSun;
+
+  /// No description provided for @iconBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get iconBook;
+
+  /// No description provided for @iconDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop'**
+  String get iconDrop;
+
+  /// No description provided for @iconWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get iconWalk;
+
+  /// No description provided for @iconMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon'**
+  String get iconMoon;
+
+  /// No description provided for @iconTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get iconTarget;
+
+  /// No description provided for @iconSpark.
+  ///
+  /// In en, this message translates to:
+  /// **'Spark'**
+  String get iconSpark;
+
+  /// No description provided for @toneViolet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get toneViolet;
+
+  /// No description provided for @toneMint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mint'**
+  String get toneMint;
+
+  /// No description provided for @toneCoral.
+  ///
+  /// In en, this message translates to:
+  /// **'Coral'**
+  String get toneCoral;
+
+  /// No description provided for @toneBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get toneBlue;
+
+  /// No description provided for @toneGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get toneGold;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @saveHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save habit'**
+  String get saveHabit;
+
+  /// No description provided for @habitAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'New habit added.'**
+  String get habitAdded;
+
+  /// No description provided for @habitUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit updated.'**
+  String get habitUpdated;
 }
 
 class _HabitsLocalizationsDelegate

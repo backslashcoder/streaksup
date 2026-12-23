@@ -16,7 +16,7 @@ final class PreferencesRepositoryImpl implements PreferencesRepository {
       final name = await _preferences.getString(_themeKey);
       // An unknown name can come from a newer version of the app.
       return Success(
-        ThemePreference.values.asNameMap()[name] ?? ThemePreference.system,
+        ThemePreference.values.asNameMap()[name] ?? ThemePreference.light,
       );
     } on Object catch (error) {
       return Err(UnexpectedFailure('Could not read the theme: $error'));

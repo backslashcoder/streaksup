@@ -37,24 +37,31 @@ the product owner.
 green; the app launches on an Android emulator and shows themed
 placeholder routes.
 
-## Phase 2: Design system and app shell
+## Phase 2: Design system and app shell ✅ (2026-12-23)
 
-Tokens (colour, type, spacing, radii, elevation, motion), both themes,
-bundled fonts, icon set (D14), the full component library with golden
-tests, the app shell with animated bottom navigation, splash, onboarding,
-page transitions, and reduced-motion support. Add a hidden
-**component gallery route** (debug builds only) for visual QA.
-**Exit:** goldens in light/dark/1.5× text; the gallery reviewed on a device.
+The first version was rejected: it was a mobile app with a look of its own.
+The product is a **responsive web app** that copies the product owner's Figma
+Make design exactly (D24).
+
+Tokens, both themes, bundled fonts, the design's own icons, the components,
+the shell (sidebar, icon rail, bottom bar) and every screen of the design:
+overview, habits, habit details and editor, calendar, analytics, challenges,
+achievements, settings and the auth preview. Data is demo data in memory
+behind the repository contracts (D25).
+**Exit:** 74 screenshots at 390, 820, 1100 and 1440 px, light and dark, match
+the design apart from text smoothing; the main flows work in a browser.
 
 ## Phase 3: Authentication
 
-Migration `profiles`; `auth` feature (email sign-up/sign-in, Google native,
-reset with deep link, session persistence, sign-out); router guards; pgTAP
+Migration `profiles`; `auth` feature behind the existing screens (email
+sign-up/sign-in, Google, reset with a link, session persistence, sign-out); router guards; pgTAP
 RLS tests for profiles.
 **Exit:** all auth flows from `application_flows.md` §3 work against local
 Supabase; Cubit + repository tests pass.
 
 ## Phase 4: Habit management
+
+The screens exist since Phase 2. This phase replaces `DemoHabitRepository`.
 
 Migrations `habits`, `habit_schedules`, `create_habit` RPC; `habits` feature
 (domain, data, list, editor, archive/restore/delete, reorder);
@@ -63,6 +70,9 @@ Migrations `habits`, `habit_schedules`, `create_habit` RPC; `habits` feature
 tests.
 
 ## Phase 5: Tracking engine
+
+The screens and `HabitLog` exist since Phase 2. This phase replaces
+`DemoCompletionRepository` and moves the rules to versioned schedules.
 
 Migration `habit_completions` + validation trigger. Pure engine
 (`OccurrenceCalculator`, `StreakCalculator`, stats, day progress) with the
@@ -73,6 +83,8 @@ and month calendar, historical edits.
 test passes; Today works end to end.
 
 ## Phase 6: Dashboard polish, analytics, profile basics → **MVP**
+
+The charts, heatmap and settings exist since Phase 2.
 
 Insights (overview, bar chart, trend, heatmap, per-habit), profile (edit,
 theme, week start, sign out, delete account RPC), local reminders through
@@ -102,7 +114,7 @@ Offline groundwork: `app_database` + outbox spike (D3).
 | O1 | Flutter upgrade or pin older packages? | **Pin** (D1): stay on Dart 3.13.5 |
 | O2 | Email confirmation at sign-up? | **On** in production, off locally |
 | O3 | Challenge success threshold? | **80%** of scheduled occurrences |
-| O4 | Icon set? | **Phosphor** (D14) |
+| O4 | Icon set? | The icons of the Figma Make design (D24, replaces Phosphor) |
 | O5 | Languages at launch? | **English only**, with localization infrastructure from Phase 1 (D16) |
 | O6 | Crash reporting / analytics provider? | *Open*: decide in Phase 8 (Sentry is a candidate) |
 | O7 | How far back can users edit? | **Last 7 days**: today + the 6 days before it (D17) |

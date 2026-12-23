@@ -50,18 +50,13 @@ Standard feature layout (from the brief; changes are noted per package):
 ### `design_system` (Flutter)
 
 **Owns:** visual identity, including tokens, `ThemeData` (light and dark),
-`ThemeExtension`s, motion tokens, bundled fonts, iconography and reusable
+the colour `ThemeExtension`, bundled fonts, icons and reusable
 components. Full specification in `design_system.md`.
 
-**Exports:** `AppTheme.light()/dark()`, token classes (`AppColors`,
-`AppSpacing`, `AppRadii`, `AppMotion`, `AppTypography`, `AppElevation`),
-`context.colors` / `context.motion` extensions, `HabitColor`,
-`HabitIcon`, `AppIcons`, `AppChartTheme` (Phase 6), and every component listed in
-`design_system.md` §7. That table is the single source of truth for the
-component list.
-**Depends on:** `flutter`, `intl` (number formats). Charts come from `fl_chart`,
-which is used inside `analytics` and styled through design-system chart
-tokens (`AppChartTheme`). `design_system` does not depend on `fl_chart`.
+**Exports:** `AppTheme.light()/dark()`, the tokens (`AppColors`, `AppPalette`,
+`AppTone`, `AppTypography`, `AppShadows`, `Breakpoint`), `context.colors`,
+`AppIcons`, and every component listed in `design_system.md` §6.
+**Depends on:** `flutter`, `path_parsing` (D26).
 
 **Does not own:** domain entities. Components take primitive props.
 
@@ -101,6 +96,13 @@ package) for scheduled notifications.
 
 ## Features
 
+> **Built so far (Phase 2):** the tables below are the target. Today,
+> `habits` and `tracking` have their entities, repository contracts, demo
+> repositories (D25), Cubits and pages. `HabitLog` in `tracking` computes
+> every figure: progress, percentages, streaks, reminders and the 7-day edit
+> window. `analytics`, `challenges` and `achievements` read it. `profile` has
+> the theme (saved) and the demo profile. `auth` has the preview screens.
+
 ### `auth`
 
 **Responsibility:** identity and session.
@@ -113,7 +115,7 @@ package) for scheduled notifications.
 
 **Exports:** `AuthModule`, `AuthUser`, `AuthStatus`, `SessionCubit`,
 `SessionState`, the pages.
-**Does not own:** splash and onboarding (app shell), or profile data.
+**Does not own:** profile data.
 
 ### `habits`
 
@@ -187,7 +189,7 @@ is completing habits. Charts and trends live in `analytics`.
 
 | Layer | Contents |
 |---|---|
-| domain | `Profile` (displayName, avatarUrl, timezone, weekStart), `ThemePreference` (system / light / dark), `NotificationPreferences` (remindersEnabled), `ProfileRepository`, `PreferencesRepository`; use cases `GetProfile`, `UpdateProfile`, `SetThemePreference`, `WatchThemePreference`, `DeleteAccount` (calls an RPC, see `database.md`) |
+| domain | `Profile` (displayName, avatarUrl, timezone, weekStart), `ThemePreference` (light / dark), `NotificationPreferences` (remindersEnabled), `ProfileRepository`, `PreferencesRepository`; use cases `GetProfile`, `UpdateProfile`, `SetThemePreference`, `WatchThemePreference`, `DeleteAccount` (calls an RPC, see `database.md`) |
 | data | `ProfileRemoteDataSource`, `PreferencesLocalDataSource` (`shared_preferences`), impls |
 | presentation | `ThemeCubit` (app-wide), `ProfileCubit`; `ProfilePage`, `EditProfilePage`, `SettingsPage`, `DataManagementPage` |
 
@@ -206,42 +208,33 @@ lib/
     composition/
       app_composition.dart     # builds every module
       adapters/                # e.g. NotificationReminderScheduler implements HabitReminderScheduler
-    launch/                    # LaunchController (splash → onboarding → ready), onboarding flag
-    gallery/                   # component gallery, debug builds only
+    overview/                  # the home page; combines several features
     router/
-      app_router.dart          # GoRouter, listens to LaunchController (and SessionCubit from Phase 3)
-      launch_redirect.dart     # pure redirect rules
+      app_router.dart          # GoRouter
       routes.dart              # path constants
     shell/
-      app_shell.dart           # StatefulShellRoute scaffold + AppBottomNavigation
-      fade_through_tabs.dart   # transition between tabs
-      splash_page.dart
-      onboarding/              # onboarding pages (app-level marketing UI, no business logic)
+      app_shell.dart           # the navigation around every page
+      sidebar.dart             # from 768 px: icons only, from 1024 px with labels
+      bottom_bar.dart          # below 768 px
+      workspace_page.dart      # header, reminders and the scrolling content
 ```
 
-**Change from the brief:** `shell/` is added for splash, onboarding and the
-tab scaffold. They are app-level concerns that belong to no feature.
+**Change from the brief:** `shell/` and `overview/` are app-level: they
+combine features and belong to none.
 
 ### Navigation map
 
 ```
-/splash
-/onboarding
-/gallery                       (debug builds only)
-/auth/sign-in   /auth/sign-up   /auth/forgot-password   /auth/reset-password
-StatefulShellRoute (bottom nav):
-  /today                       (tracking.TodayPage)
-     /today/habit/:habitId     (tracking.HabitDetailPage)
-  /habits                      (habits.HabitListPage)
-     /habits/:habitId          (tracking.HabitDetailPage, the same page as from Today)
-     /habits/new               (habits.HabitEditorPage)
-     /habits/:habitId/edit
-  /insights                    (analytics.InsightsPage)
-  /profile                     (profile.ProfilePage)
-     /profile/settings  /profile/edit  /profile/data
-(Phase 7: /challenges, /achievements, reached from Today and Profile)
+/                      overview
+/habits                tracking.HabitsPage (the editor is a dialog)
+/habits/:id            tracking.HabitDetailPage
+/calendar              tracking.CalendarPage
+/analytics             analytics.AnalyticsPage
+/challenges            challenges.ChallengesPage
+/achievements          achievements.AchievementsPage
+/settings              profile.SettingsPage
+/auth/:mode            sign-in, sign-up, forgot-password, reset-password
 ```
 
-Four tabs: **Today · Habits · Insights · Profile**. Challenges and
-achievements are reached from Today and Profile in Phase 7 rather than
-adding more tabs, which would make the bar crowded.
+The bottom bar has five tabs: Home, Habits, Calendar, Progress and Profile.
+Challenges and achievements are reached from the profile there.

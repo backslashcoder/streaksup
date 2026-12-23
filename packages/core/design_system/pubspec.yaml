@@ -10,7 +10,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  intl: ^0.20.2
+  # Reads the SVG path data of the icons.
+  path_parsing: ^1.1.0
 
 dev_dependencies:
   flutter_test:
@@ -19,19 +20,12 @@ dev_dependencies:
 flutter:
   assets:
     - assets/fonts/Inter-OFL.txt
-    - assets/fonts/Phosphor-LICENSE.txt
-    - assets/fonts/PlusJakartaSans-OFL.txt
+    - assets/fonts/Manrope-OFL.txt
   fonts:
     # Variable fonts: FontWeight selects the weight.
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter.ttf
-    - family: PlusJakartaSans
+    - family: Manrope
       fonts:
-        - asset: assets/fonts/PlusJakartaSans.ttf
-    - family: PhosphorRegular
-      fonts:
-        - asset: assets/fonts/Phosphor-Regular.ttf
-    - family: PhosphorFill
-      fonts:
-        - asset: assets/fonts/Phosphor-Fill.ttf
+        - asset: assets/fonts/Manrope.ttf

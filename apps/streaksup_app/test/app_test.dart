@@ -4,14 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:profile/profile.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:streaksup_app/app/app.dart';
 import 'package:streaksup_app/app/composition/app_composition.dart';
-import 'package:streaksup_app/app/launch/launch_controller.dart';
-import 'package:streaksup_app/app/launch/onboarding_store.dart';
-import 'package:streaksup_app/app/shell/splash_page.dart';
+import 'package:streaksup_app/app/router/routes.dart';
+import 'package:streaksup_app/app/shell/bottom_bar.dart';
+import 'package:streaksup_app/app/shell/sidebar.dart';
 import 'package:streaksup_app/app/startup_error_app.dart';
 
 final class _SilentLogger implements AppLogger {
@@ -25,176 +24,190 @@ final class _SilentLogger implements AppLogger {
 }
 
 void main() {
-  late OnboardingStore onboarding;
-
   setUp(() {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
-    onboarding = OnboardingStore(SharedPreferencesAsync());
   });
 
-  Future<void> startApp(WidgetTester tester) async {
-    const logger = _SilentLogger();
+  /// Starts the app at [location] in a window of [width] pixels.
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    String location = Routes.overview,
+    double width = 1440,
+    double height = 1600,
+  }) async {
+    tester.view
+      ..physicalSize = Size(width, height)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       App(
         key: UniqueKey(),
+        initialLocation: location,
         composition: AppComposition(
-          profile: await ProfileModule.create(logger: logger),
-          onboarding: onboarding,
-          logger: logger,
+          clock: FixedClock(DateTime(2026, 12, 23, 18)),
+          profile: await ProfileModule.create(logger: const _SilentLogger()),
         ),
       ),
     );
-  }
-
-  Future<void> passSplash(WidgetTester tester) async {
-    await tester.pump(LaunchController.minimumSplash);
     await tester.pumpAndSettle();
   }
 
-  /// Starts the app as a user who has seen the onboarding.
-  Future<void> pumpApp(WidgetTester tester) async {
-    await onboarding.markSeen();
-    await startApp(tester);
-    await passSplash(tester);
+  Future<void> tap(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder);
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
   }
 
-  AppColors currentColors(WidgetTester tester) =>
-      tester.element(find.byType(AppBottomNavigation)).colors;
+  Future<void> tapLabel(WidgetTester tester, Pattern label) =>
+      tap(tester, find.bySemanticsLabel(label).first);
 
-  testWidgets('goes from the splash through the onboarding to Today, once', (
+  group('layout', () {
+    const pages = [
+      Routes.overview,
+      Routes.habits,
+      '${Routes.habits}/demo-0',
+      Routes.calendar,
+      Routes.analytics,
+      Routes.challenges,
+      Routes.achievements,
+      Routes.settings,
+      '/auth/sign-in',
+      '/auth/sign-up',
+      '/auth/forgot-password',
+      '/auth/reset-password',
+    ];
+    // An overflow fails the test by itself.
+    for (final width in <double>[320, 390, 640, 768, 1024, 1280, 1920]) {
+      testWidgets('every page fits $width pixels', (tester) async {
+        for (final page in pages) {
+          await pumpApp(tester, location: page, width: width);
+          expect(tester.takeException(), isNull, reason: page);
+        }
+      });
+    }
+
+    testWidgets('the navigation follows the width', (tester) async {
+      await pumpApp(tester, width: 767);
+      expect(find.byType(BottomBar), findsOneWidget);
+      expect(find.byType(Sidebar), findsNothing);
+      await pumpApp(tester, width: 768);
+      expect(find.byType(BottomBar), findsNothing);
+      expect(tester.getSize(find.byType(Sidebar)).width, 76);
+      await pumpApp(tester, width: 1024);
+      expect(tester.getSize(find.byType(Sidebar)).width, 210);
+      await pumpApp(tester, width: 1280);
+      expect(tester.getSize(find.byType(Sidebar)).width, 238);
+    });
+  });
+
+  testWidgets('screen readers find the navigation and the page', (
     tester,
   ) async {
-    await startApp(tester);
-    await tester.pump();
-    expect(find.byType(SplashPage), findsOneWidget);
-
-    await passSplash(tester);
-    expect(find.text('Small habits. Bigger days.'), findsOneWidget);
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    expect(find.text('Streaks that respect your schedule.'), findsOneWidget);
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    expect(find.text('Watch consistency add up.'), findsOneWidget);
-    await tester.tap(find.text('Get started'));
-    await tester.pumpAndSettle();
-    expect(find.text('This screen arrives in phase 5.'), findsOneWidget);
-
-    await startApp(tester);
-    await passSplash(tester);
-    expect(find.text('This screen arrives in phase 5.'), findsOneWidget);
-  });
-
-  testWidgets('the onboarding can be skipped', (tester) async {
-    await startApp(tester);
-    await passSplash(tester);
-    await tester.tap(find.text('Skip'));
-    await tester.pumpAndSettle();
-    expect(find.byType(AppBottomNavigation), findsOneWidget);
-    expect(await onboarding.isSeen(), isTrue);
-  });
-
-  testWidgets('back returns to the previous onboarding page', (tester) async {
-    await startApp(tester);
-    await passSplash(tester);
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
-    expect(find.text('Small habits. Bigger days.'), findsOneWidget);
-  });
-
-  testWidgets('the onboarding fits a small phone with large text and '
-      'reduced motion', (tester) async {
-    tester.view
-      ..devicePixelRatio = 1
-      ..physicalSize = const Size(320, 568);
-    tester.platformDispatcher
-      ..textScaleFactorTestValue = 2
-      ..accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
-        disableAnimations: true,
-      );
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
-    await startApp(tester);
-    await passSplash(tester);
-    for (final label in ['Next', 'Next', 'Get started']) {
-      await tester.tap(find.text(label));
-      await tester.pumpAndSettle();
-    }
-    expect(find.byType(AppBottomNavigation), findsOneWidget);
-  });
-
-  testWidgets('opens the component gallery from Profile', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text('Profile'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Component gallery'));
-    // The gallery contains a loading state, which never settles.
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Buttons'), findsOneWidget);
-    for (var i = 0; i < 40; i++) {
-      await tester.drag(find.byType(ListView).last, const Offset(0, -300));
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-    expect(find.text('Typography'), findsOneWidget);
-    await tester.pumpWidget(const SizedBox());
+    expect(find.semantics.byLabel('Challenges'), findsOne);
+    expect(find.semantics.byLabel('Good evening, Alex.'), findsOne);
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
   });
 
-  testWidgets('starts on Today and opens every tab', (tester) async {
+  testWidgets('the sidebar opens every page', (tester) async {
     await pumpApp(tester);
-    expect(find.text('This screen arrives in phase 5.'), findsOneWidget);
-
-    for (final (tab, phase) in [
-      ('Habits', 4),
-      ('Insights', 6),
-      ('Profile', 6),
-      ('Today', 5),
+    for (final (label, title) in [
+      ('My Habits', 'Your routines'),
+      ('Calendar', 'Habit calendar'),
+      ('Analytics', 'Weekly trend'),
+      ('Achievements', 'Recent milestones'),
+      ('Settings', 'Your profile'),
+      ('Overview', 'Today’s habits'),
     ]) {
-      await tester.tap(
-        find.descendant(
-          of: find.byType(AppBottomNavigation),
-          matching: find.text(tab),
-        ),
+      await tap(
+        tester,
+        find
+            .descendant(of: find.byType(Sidebar), matching: find.text(label))
+            .first,
       );
-      await tester.pumpAndSettle();
-      // Once as the tab label and once as the page title.
-      expect(find.text(tab), findsNWidgets(2));
-      expect(find.text('This screen arrives in phase $phase.'), findsOneWidget);
+      expect(find.text(title), findsOneWidget, reason: label);
     }
   });
 
-  testWidgets('switches the theme and keeps it after a restart', (
-    tester,
-  ) async {
+  testWidgets('completing a habit updates the progress', (tester) async {
     await pumpApp(tester);
-    expect(currentColors(tester), AppColors.light);
-
-    await tester.tap(find.text('Profile'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Dark'));
-    await tester.pumpAndSettle();
-    expect(currentColors(tester), AppColors.dark);
-
-    await pumpApp(tester);
-    expect(currentColors(tester), AppColors.dark);
+    expect(find.text('60%'), findsOneWidget);
+    await tapLabel(tester, 'Complete Evening journal');
+    expect(find.text('80%'), findsOneWidget);
+    await tapLabel(tester, 'Undo Evening journal');
+    expect(find.text('60%'), findsOneWidget);
+    await tester.pump(ToastHost.duration);
   });
 
-  testWidgets('follows the device theme by default', (tester) async {
-    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-    await pumpApp(tester);
-    expect(currentColors(tester), AppColors.dark);
-    expect(SystemChrome.latestStyle?.statusBarIconBrightness, Brightness.light);
+  testWidgets('creates, edits and archives a habit', (tester) async {
+    await pumpApp(tester, location: Routes.habits);
+    await tap(tester, find.text('New habit'));
+    await tester.enterText(find.byType(TextField).at(1), 'Stretch');
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Save habit'));
+    expect(find.text('Create a habit'), findsNothing);
+
+    await tap(tester, find.text('Stretch'));
+    await tap(tester, find.text('Edit habit'));
+    await tester.enterText(find.byType(TextField).first, 'Yoga');
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Save habit'));
+    expect(find.text('Yoga'), findsWidgets);
+
+    await tap(tester, find.text('Archive habit'));
+    await tester.pump(ToastHost.duration);
+    await tap(
+      tester,
+      find.descendant(
+        of: find.byType(Sidebar),
+        matching: find.text('My Habits'),
+      ),
+    );
+    expect(find.text('Yoga'), findsNothing);
+    await tap(tester, find.text('Archived'));
+    expect(find.text('Yoga'), findsOneWidget);
   });
 
-  testWidgets('explains a failed start instead of staying blank', (
-    tester,
-  ) async {
+  testWidgets('searches the habits', (tester) async {
+    await pumpApp(tester, location: Routes.habits);
+    await tester.enterText(find.byType(TextField), 'read');
+    await tester.pumpAndSettle();
+    expect(find.text('Read 10 pages'), findsOneWidget);
+    expect(find.text('Morning meditation'), findsNothing);
+  });
+
+  testWidgets('escape closes the reminders', (tester) async {
+    await pumpApp(tester);
+    await tapLabel(tester, 'Upcoming reminders');
+    expect(find.text('Reminders'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.text('Reminders'), findsNothing);
+  });
+
+  testWidgets('the dark theme survives a restart', (tester) async {
+    await pumpApp(tester, location: Routes.settings);
+    await tapLabel(tester, RegExp('Light'));
+    await tap(tester, find.widgetWithText(MenuItemButton, 'Dark'));
+    await pumpApp(tester);
+    expect(
+      tester.element(find.byType(Sidebar)).colors.paper,
+      AppColors.dark.paper,
+    );
+  });
+
+  testWidgets('an unknown address leads back to the overview', (tester) async {
+    await pumpApp(tester, location: '/nope');
+    expect(find.byType(Sidebar), findsNothing);
+    await tap(tester, find.byType(PrimaryButton));
+    expect(find.text('Today’s habits'), findsOneWidget);
+  });
+
+  testWidgets('a failed start shows a message', (tester) async {
     await tester.pumpWidget(const StartupErrorApp());
     await tester.pumpAndSettle();
-    expect(find.text("StreaksUp couldn't start"), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(Text), findsWidgets);
   });
 }

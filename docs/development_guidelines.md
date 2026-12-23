@@ -60,7 +60,7 @@ tests pass, and the docs match the code.
 - Pages are thin: a `BlocProvider` wrapper plus a `View` that renders the
   state.
 - Every visual value comes from design tokens (`context.colors`,
-  `AppSpacing.md`, `AppMotion.short`).
+  `AppTypography.heading`, `context.motion(...)`).
 - **No hard-coded user-facing strings (D16).** Every label, message and
   semantics description comes from the package's localizations:
   `context.l10n` for app strings, or `HabitsLocalizations.of(context)` for a

@@ -97,11 +97,149 @@ abstract class AchievementsLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
 
-  /// Title of the screen that shows badges
+  /// No description provided for @title.
   ///
   /// In en, this message translates to:
   /// **'Achievements'**
   String get title;
+
+  /// No description provided for @subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrate the milestones you’ve earned along the way.'**
+  String get subtitle;
+
+  /// No description provided for @level.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String level(int level);
+
+  /// No description provided for @levelSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} total XP · {unlocked} of {total} unlocked'**
+  String levelSummary(String xp, int unlocked, int total);
+
+  /// No description provided for @xpToNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP to level {level}'**
+  String xpToNext(int xp, int level);
+
+  /// No description provided for @progressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressLabel;
+
+  /// No description provided for @unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked'**
+  String get unlocked;
+
+  /// No description provided for @locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get locked;
+
+  /// No description provided for @recentMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent milestones'**
+  String get recentMilestones;
+
+  /// No description provided for @milestone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {description}'**
+  String milestone(String name, String description);
+
+  /// No description provided for @noMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going to unlock your first badge.'**
+  String get noMilestones;
+
+  /// No description provided for @recentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your milestones will appear here.'**
+  String get recentEmpty;
+
+  /// No description provided for @firstStepName.
+  ///
+  /// In en, this message translates to:
+  /// **'First Step'**
+  String get firstStepName;
+
+  /// No description provided for @firstStepDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your first habit'**
+  String get firstStepDescription;
+
+  /// No description provided for @onARollName.
+  ///
+  /// In en, this message translates to:
+  /// **'On a Roll'**
+  String get onARollName;
+
+  /// No description provided for @onARollDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a 7-day streak'**
+  String get onARollDescription;
+
+  /// No description provided for @habitBuilderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit Builder'**
+  String get habitBuilderName;
+
+  /// No description provided for @habitBuilderDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Log 25 habit completions'**
+  String get habitBuilderDescription;
+
+  /// No description provided for @twoWeeksName.
+  ///
+  /// In en, this message translates to:
+  /// **'Two Weeks Strong'**
+  String get twoWeeksName;
+
+  /// No description provided for @twoWeeksDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a 14-day streak'**
+  String get twoWeeksDescription;
+
+  /// No description provided for @centurionName.
+  ///
+  /// In en, this message translates to:
+  /// **'Centurion'**
+  String get centurionName;
+
+  /// No description provided for @centurionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Log 100 habit completions'**
+  String get centurionDescription;
+
+  /// No description provided for @unstoppableName.
+  ///
+  /// In en, this message translates to:
+  /// **'Unstoppable'**
+  String get unstoppableName;
+
+  /// No description provided for @unstoppableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a 30-day streak'**
+  String get unstoppableDescription;
 }
 
 class _AchievementsLocalizationsDelegate
